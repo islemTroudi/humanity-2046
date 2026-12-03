@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "title": "Découverte du boson de Higgs",
+    "year": 2012,
+    "category": "sciences",
+    "description": "Le CERN annonce l'observation d'une particule compatible avec le boson de Higgs.",
+    "impact": "Confirme un élément central du modèle standard de la physique.",
+    "image": "images/higgs.jpg",
+    "type": "historique"
+  },
+  {
+    "id": 2,
+    "title": "Atterrissage du rover Perseverance",
+    "year": 2021,
+    "category": "espace",
+    "description": "La NASA pose le rover Perseverance sur Mars.",
+    "impact": "Recherche de traces de vie ancienne et collecte d'échantillons.",
+    "image": "images/perseverance.jpg",
+    "type": "historique"
+  },
+  {
+    "id": 3,
+    "title": "Premier village permanent sur la Lune",
+    "year": 2041,
+    "category": "espace",
+    "description": "Scénario imaginaire : des équipes vivent en continu sur la Lune.",
+    "impact": "Prépare les futures missions habitées lointaines.",
+    "image": "images/lune.jpg",
+    "type": "projection"
+  }
+]
