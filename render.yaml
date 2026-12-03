@@ -1,0 +1,10 @@
+# Blueprint Render : déploie uniquement le serveur de signalisation (offre gratuite)
+services:
+  - type: web
+    name: p2p-signaling
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
