@@ -75,7 +75,7 @@ import { WebrtcProvider } from "https://esm.sh/y-webrtc@10.3.0?deps=yjs@13.6.18"
 import { IndexeddbPersistence } from "https://esm.sh/y-indexeddb@9.0.12?deps=yjs@13.6.18";
 
 // ===== CONFIG : URL de votre serveur de signalisation (Render) =====
-const ONLINE = "wss://p2p-signaling.onrender.com";
+const ONLINE = "wss://p2p-signaling-rsg0.onrender.com";
 const LOCAL = location.protocol === "http:";
 const SIGNALING = LOCAL ? [`ws://${location.hostname}:4444`] : [ONLINE];
 // ===================================================================
