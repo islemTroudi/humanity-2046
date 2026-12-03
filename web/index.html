@@ -6,68 +6,177 @@
 <title>Musée des réussites de l'Humanité · 2006–2046</title>
 <meta name="description" content="Un musée collaboratif en pair-à-pair : visites guidées partagées, salles thématiques, expositions ajoutées par les visiteurs.">
 <style>
-:root{color-scheme:light dark;--bg:#faf7f2;--fg:#1d1b1a;--card:#fff;--bd:#d8d0c4;--ac:#7c3aed;--ac2:#fff;--ok:#15803d;--ko:#b91c1c;--fs:100%}
-@media(prefers-color-scheme:dark){:root{--bg:#14121a;--fg:#f1ede8;--card:#1e1b27;--bd:#3a3548;--ac:#a78bfa;--ac2:#14121a;--ok:#4ade80;--ko:#f87171}}
-:root.hc{--bg:#000;--fg:#fff;--card:#000;--bd:#fff;--ac:#ff0;--ac2:#000;--ok:#0f0;--ko:#f66}
+:root{
+  color-scheme:light dark;
+  --bg:#f6f3ec;--bg2:#ede7db;--fg:#18161f;--mut:#5b5568;--card:#ffffff;--bd:#dfd8ca;
+  --ac:#6d28d9;--ac-soft:#6d28d914;--ac2:#ffffff;--fut:#0f766e;--fut-soft:#0f766e14;
+  --ok:#15803d;--ok-soft:#15803d14;--ko:#b91c1c;--ko-soft:#b91c1c14;
+  --sh:0 4px 18px rgba(24,22,31,.06);--r:14px;--fs:100%
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#0e0d14;--bg2:#161421;--fg:#f2eef8;--mut:#a7a0b8;--card:#191724;--bd:#2e2a40;
+  --ac:#a78bfa;--ac-soft:#a78bfa1c;--ac2:#0e0d14;--fut:#2dd4bf;--fut-soft:#2dd4bf1a;
+  --ok:#4ade80;--ok-soft:#4ade801a;--ko:#f87171;--ko-soft:#f871711a;
+  --sh:0 6px 24px rgba(0,0,0,.35)
+}}
+:root.hc{
+  --bg:#000;--bg2:#000;--fg:#fff;--mut:#fff;--card:#000;--bd:#fff;
+  --ac:#ff0;--ac-soft:#222;--ac2:#000;--fut:#0ff;--fut-soft:#111;
+  --ok:#0f0;--ok-soft:#000;--ko:#f66;--ko-soft:#000;--sh:none
+}
 :root.big{--fs:125%}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-*{box-sizing:border-box}html{font-size:var(--fs)}
-body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.5}
-a.skip{position:absolute;left:-999px}a.skip:focus{left:8px;top:8px;background:var(--ac);color:var(--ac2);padding:.5rem;z-index:9}
-header,main,footer{max-width:1000px;margin:0 auto;padding:.75rem 1rem}
-h1{font-size:1.4rem;margin:.2rem 0}h2{font-size:1.1rem;margin:.2rem 0}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{
+  margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background:radial-gradient(900px 420px at 15% -5%,var(--ac-soft),transparent 65%),
+             radial-gradient(700px 380px at 90% 0%,var(--fut-soft),transparent 60%),var(--bg);
+  color:var(--fg);line-height:1.55;min-height:100vh
+}
+a.skip{position:absolute;left:-999px}
+a.skip:focus{left:12px;top:12px;background:var(--ac);color:var(--ac2);padding:.55rem .9rem;border-radius:10px;z-index:20;font-weight:600}
+header,main,footer{max-width:1120px;margin:0 auto;padding:1rem 1.15rem}
+.hero{
+  background:var(--card);border:1px solid var(--bd);border-radius:calc(var(--r) + 4px);
+  padding:1.15rem 1.25rem;box-shadow:var(--sh);margin-top:.3rem
+}
+.hero-top{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;align-items:flex-start}
+h1{font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.2;margin:0;letter-spacing:-.02em}
+h1 small{font-weight:500;font-size:.72em;color:var(--ac);display:inline-block;margin-left:.25rem}
+.sub{margin:.35rem 0 .85rem;color:var(--mut);font-size:.95rem;max-width:66ch}
+h2{font-size:1.15rem;margin:0 0 .5rem;letter-spacing:-.01em}
 .row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.cols{display:grid;grid-template-columns:1fr;gap:.9rem;margin-top:.9rem}
+@media(min-width:820px){.cols{grid-template-columns:1.05fr .95fr}}
 button,select,input,textarea{font:inherit;color:inherit}
-button{background:var(--card);border:2px solid var(--bd);border-radius:8px;padding:.4rem .7rem;cursor:pointer}
+button{
+  background:var(--card);border:1.5px solid var(--bd);border-radius:10px;
+  padding:.45rem .8rem;cursor:pointer;font-weight:500;
+  transition:transform .12s ease,border-color .15s ease,background-color .15s ease
+}
+button:hover:not(:disabled){border-color:var(--ac);transform:translateY(-1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
 button[aria-pressed=true],button.p{background:var(--ac);color:var(--ac2);border-color:var(--ac)}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-input,select,textarea{background:var(--card);border:2px solid var(--bd);border-radius:8px;padding:.4rem;width:100%}
-.b{border:1px solid var(--bd);border-radius:999px;padding:.1rem .6rem;font-size:.8rem}.ok{color:var(--ok);border-color:var(--ok)}.ko{color:var(--ko);border-color:var(--ko)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.6rem;margin:.6rem 0;padding:0;list-style:none}
-.card{width:100%;text-align:left;height:100%;display:block}.card .y{font-size:.8rem;opacity:.75}.card .e{font-size:1.6rem}
-.card[aria-current=true]{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
-section.d{background:var(--card);border:2px solid var(--bd);border-radius:10px;padding:1rem;margin:.6rem 0}
-.ban{background:var(--ac);color:var(--ac2);border-radius:8px;padding:.5rem .8rem;margin:.5rem 0}.ban button{margin-left:.5rem}
-.fut{background:#7c3aed22}ul.l{list-style:none;padding:0;max-height:180px;overflow:auto;border:1px solid var(--bd);border-radius:8px}
-ul.l li{padding:.3rem .6rem;border-bottom:1px solid var(--bd)}label{display:block;margin:.4rem 0 .1rem}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{
+  outline:3px solid var(--ac);outline-offset:2px
+}
+input,select,textarea{
+  background:var(--bg);border:1.5px solid var(--bd);border-radius:10px;padding:.5rem .65rem;width:100%
+}
+.b{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--bd);
+  background:var(--bg2);border-radius:999px;padding:.2rem .7rem;font-size:.82rem;font-weight:500
+}
+.b.ok{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.b.ko{color:var(--ko);border-color:var(--ko);background:var(--ko-soft)}
+.dot{width:.5rem;height:.5rem;border-radius:50%;background:currentColor;display:inline-block}
+.ok .dot{animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.bar{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;align-items:center;margin:1rem 0 .4rem}
+.tools{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.tools input{width:min(240px,100%);background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:.8rem;margin:.6rem 0 1rem;padding:0;list-style:none}
+.card{
+  width:100%;height:100%;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:.45rem;
+  padding:.9rem;border-radius:var(--r);background:var(--card);border:1.5px solid var(--bd);box-shadow:var(--sh)
+}
+.card.fut{background:linear-gradient(155deg,var(--card) 55%,var(--fut-soft));border-color:color-mix(in srgb,var(--fut) 40%,var(--bd))}
+.card[aria-current=true]{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac),var(--sh)}
+.card-top{display:flex;justify-content:space-between;align-items:center;width:100%}
+.card .e{font-size:1.75rem;line-height:1}
+.card .y{font-size:.78rem;color:var(--mut);font-weight:600}
+.card.fut .y{color:var(--fut)}
+.card b{font-size:1rem;line-height:1.3;display:block}
+.card-foot{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--mut);width:100%}
+section.d,details.d{
+  background:var(--card);border:1.5px solid var(--bd);border-radius:var(--r);
+  padding:1.05rem 1.15rem;margin:.7rem 0;box-shadow:var(--sh)
+}
+.cols>section.d,.cols>details.d{margin:0}
+.det-head{display:flex;gap:.85rem;align-items:center;margin-bottom:.6rem}
+.det-ico{
+  font-size:2.2rem;width:3.4rem;height:3.4rem;border-radius:12px;
+  background:var(--ac-soft);display:grid;place-items:center;flex:none
+}
+.ban{
+  background:linear-gradient(90deg,var(--ac),color-mix(in srgb,var(--ac) 78%,#000));
+  color:var(--ac2);border-radius:var(--r);padding:.65rem .95rem;margin:.75rem 0;
+  display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;box-shadow:var(--sh)
+}
+.ban button{background:var(--card);color:var(--fg);border-color:transparent}
+ul.l{list-style:none;padding:0;margin:.5rem 0 .7rem;max-height:210px;overflow:auto;border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
+ul.l li{padding:.45rem .7rem;border-bottom:1px solid var(--bd);font-size:.92rem}
+ul.l li:last-child{border-bottom:0}
+label{display:block;margin:.5rem 0 .2rem;font-size:.88rem;font-weight:600}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+footer{padding-bottom:2rem;color:var(--mut)}
 </style>
 </head>
 <body>
 <a class="skip" href="#expo">Aller aux expositions</a>
 <header>
-  <div class="row" style="justify-content:space-between">
-    <h1>🏛️ Musée des réussites de l'Humanité <small>2006 → 2046</small></h1>
-    <div class="row" role="group" aria-label="Accessibilité">
-      <button id="aHc" aria-pressed="false">Contraste</button>
-      <button id="aBig" aria-pressed="false">Texte +</button>
+  <div class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>🏛️ Musée des réussites de l'Humanité <small>2006 → 2046</small></h1>
+        <p class="sub">De retour de 2046 : explorez 40 ans d'avancées humaines et construisez le musée en direct avec les autres visiteurs, sans serveur central (WebRTC P2P).</p>
+      </div>
+      <div class="row" role="group" aria-label="Accessibilité">
+        <button id="aHc" aria-pressed="false">◐ Contraste</button>
+        <button id="aBig" aria-pressed="false">A+ Texte</button>
+      </div>
     </div>
+    <div class="row" style="margin-bottom:.65rem">
+      <span class="b" id="st"><span class="dot"></span>connexion…</span>
+      <span class="b">👥 visiteurs : <b id="n">1</b></span>
+      <span class="b">🚪 Salle <b id="net"></b></span>
+      <span class="b" id="me"></span>
+      <button id="share">🔗 Inviter</button>
+      <button id="exp">⬇ Exporter JSON</button>
+    </div>
+    <nav class="row" id="nav" aria-label="Salles thématiques"></nav>
   </div>
-  <div class="row"><span class="b" id="st">connexion…</span><span class="b">visiteurs : <b id="n">1</b></span><span class="b">Salle <b id="net"></b></span>
-  <button id="share">🔗 Inviter</button><button id="exp">⬇ Exporter</button></div>
-  <nav class="row" id="nav" aria-label="Salles thématiques" style="margin-top:.5rem"></nav>
 </header>
+
 <main>
   <div id="ban" aria-live="polite"></div>
-  <h2 id="expo" tabindex="-1">Expositions</h2>
+
+  <div class="bar">
+    <h2 id="expo" tabindex="-1">Expositions <small id="cnt" style="font-weight:500;opacity:.7"></small></h2>
+    <div class="tools">
+      <div class="row" id="era" role="group" aria-label="Filtrer par époque"></div>
+      <input id="q" type="search" placeholder="🔎 Rechercher (titre, thème…)" aria-label="Rechercher une exposition">
+    </div>
+  </div>
+
   <ul class="grid" id="grid"></ul>
   <section class="d" id="det" tabindex="-1" aria-live="polite"></section>
 
-  <details class="d"><summary><b>➕ Ajouter une exposition éphémère</b> (partagée en direct avec tous les visiteurs)</summary>
-    <form id="add">
-      <label for="t">Titre</label><input id="t" required maxlength="80">
-      <div class="row"><div style="flex:1"><label for="y">Année (2006–2046)</label><input id="y" type="number" min="2006" max="2046" value="2030" required></div>
-      <div style="flex:1"><label for="r">Salle</label><select id="r"></select></div>
-      <div style="flex:1"><label for="e">Emoji</label><input id="e" value="✨" maxlength="4"></div></div>
-      <label for="x">Description</label><textarea id="x" rows="3" required maxlength="400"></textarea>
-      <p><button class="p">Exposer</button></p>
-    </form>
-  </details>
+  <div class="cols">
+    <details class="d" open><summary><b>➕ Ajouter une exposition éphémère</b> <span style="color:var(--mut);font-size:.88rem">(partagée en direct P2P)</span></summary>
+      <form id="add">
+        <label for="t">Titre</label><input id="t" required maxlength="80" placeholder="Ex : Fusion propre communautaire">
+        <div class="row">
+          <div style="flex:1;min-width:110px"><label for="y">Année (2006–2046)</label><input id="y" type="number" min="2006" max="2046" value="2030" required></div>
+          <div style="flex:1.4;min-width:150px"><label for="r">Salle</label><select id="r"></select></div>
+          <div style="flex:.7;min-width:80px"><label for="e">Emoji</label><input id="e" value="✨" maxlength="4"></div>
+        </div>
+        <label for="x">Description</label><textarea id="x" rows="3" required maxlength="400" placeholder="Pourquoi cette réussite a marqué l'Humanité…"></textarea>
+        <p style="margin:.6rem 0 0"><button class="p">✨ Exposer dans le musée</button></p>
+      </form>
+    </details>
 
-  <section class="d"><h2>📖 Livre d'or</h2><ul class="l" id="gb" aria-label="Messages des visiteurs"></ul>
-    <form id="gf" class="row"><input id="gm" placeholder="Votre message aux autres visiteurs" maxlength="200" aria-label="Message" style="flex:1"><button class="p">Envoyer</button></form>
-  </section>
+    <section class="d">
+      <h2>📖 Livre d'or <small style="color:var(--mut);font-weight:400">(en direct)</small></h2>
+      <ul class="l" id="gb" aria-label="Messages des visiteurs"></ul>
+      <form id="gf" class="row"><input id="gm" placeholder="Votre message aux autres visiteurs…" maxlength="200" aria-label="Message" style="flex:1"><button class="p">Envoyer</button></form>
+    </section>
+  </div>
 </main>
-<footer><small>Les échanges (expositions, likes, livre d'or, visites guidées) passent de navigateur à navigateur (WebRTC) et sont gardés dans votre navigateur (IndexedDB). Les « souvenirs du futur » (après 2026) sont de la fiction.</small></footer>
+
+<footer><small>Échanges directs entre navigateurs via WebRTC (Yjs CRDT) · Sauvegarde locale dans IndexedDB · Zéro base de données centrale · Les « souvenirs du futur » (2027–2046) sont des fictions.</small></footer>
 
 <script type="module">
 import * as Y from "https://esm.sh/yjs@13.6.18";
@@ -113,65 +222,107 @@ const aw = prov.awareness;
 
 const uid = ls("uid") || (crypto.randomUUID?.() || String(Math.random())).slice(0, 8); ls("uid", uid);
 const name = ls("pseudo") || "Visiteur-" + uid.slice(0, 4); ls("pseudo", name);
+$("#me").textContent = "🪪 " + name;
 const hidden = new Set(JSON.parse(ls("hidden") || "[]"));
 
-let view = "all", sel = null, sharing = false, following = null;
+let view = "all", era = "all", query = "", sel = null, sharing = false, following = null;
 const setAw = () => aw.setLocalState({ name, room: view, guide: sharing ? sel : null });
 
 const all = () => [...SEED, ...expos.toArray()].filter(x => !hidden.has(x.id)).sort((a, b) => a.year - b.year);
-const list = () => all().filter(x => view === "all" || x.room === view);
+const list = () => all().filter(x =>
+  (view === "all" || x.room === view) &&
+  (era === "all" || (era === "hist" ? x.year <= 2026 : x.year > 2026)) &&
+  (!query || (x.title + " " + x.text + " " + x.year).toLowerCase().includes(query))
+);
 const nLikes = id => [...likes.keys()].filter(k => k.startsWith(id + "|")).length;
+const roomName = id => ROOMS.find(r => r[0] === id)?.[1] || "";
 const go = id => { following = null; sel = id; setAw(); render(); $("#det").focus(); };
 
 function render() {
   const states = [...aw.getStates()].map(([c, s]) => ({ c, ...s })).filter(s => s.name);
   $("#n").textContent = Math.max(1, states.length);
+
   // salles
   const nav = $("#nav"); nav.replaceChildren();
   [["all", "Toutes les salles", "🏛️"], ...ROOMS].forEach(([id, n, e]) => {
     const v = states.filter(s => s.room === id).length;
-    nav.append(h("button", { textContent: `${e} ${n}${id !== "all" && v ? " · " + v + " 👥" : ""}`, onclick: () => { view = id; setAw(); render(); } , ariaPressed: String(view === id) }));
+    nav.append(h("button", { textContent: `${e} ${n}${id !== "all" && v ? " · " + v + " 👥" : ""}`, onclick: () => { view = id; setAw(); render(); }, ariaPressed: String(view === id) }));
   });
+
+  // époques
+  const eraEl = $("#era"); eraEl.replaceChildren();
+  [["all", "2006–2046"], ["hist", "📜 Histoire (≤2026)"], ["fut", "🚀 Futur (2027+)"]].forEach(([id, lbl]) => {
+    eraEl.append(h("button", { textContent: lbl, onclick: () => { era = id; render(); }, ariaPressed: String(era === id) }));
+  });
+
   // visites guidées
   const ban = $("#ban"); ban.replaceChildren();
   states.filter(s => s.guide && s.c !== aw.clientID).forEach(g => {
     const on = following === g.c;
-    ban.append(h("div", { className: "ban" }, `📣 ${g.name} guide une visite. `, h("button", { textContent: on ? "Arrêter de suivre" : "Suivre le guide", onclick: () => { following = on ? null : g.c; if (!on) { sel = g.guide; view = "all"; } render(); } })));
+    ban.append(h("div", { className: "ban" },
+      h("span", { textContent: `📣 ${g.name} guide une visite en direct.` }),
+      h("button", { textContent: on ? "Arrêter de suivre" : "Suivre le guide", onclick: () => { following = on ? null : g.c; if (!on) { sel = g.guide; view = "all"; era = "all"; } render(); } })
+    ));
   });
-  if (following) { const g = states.find(s => s.c === following); if (!g || !g.guide) following = null; else if (g.guide !== sel) { sel = g.guide; view = "all"; } }
+  if (following) { const g = states.find(s => s.c === following); if (!g || !g.guide) following = null; else if (g.guide !== sel) { sel = g.guide; view = "all"; era = "all"; } }
+
   // grille
+  const items = list();
+  $("#cnt").textContent = `(${items.length})`;
   const grid = $("#grid"); grid.replaceChildren();
-  list().forEach(x => grid.append(h("li", {}, h("button", { className: "card" + (x.year > 2026 ? " fut" : ""), ariaCurrent: String(sel === x.id), onclick: () => go(x.id) },
-    h("span", { className: "e", textContent: x.e }), h("br"), h("b", { textContent: x.title }), h("br"), h("span", { className: "y", textContent: x.year + (x.year > 2026 ? " · souvenir du futur" : "") })))));
-  if (!list().length) grid.append(h("li", { textContent: "Salle vide : ajoutez la première exposition !" }));
-  // livre d'or (avant le détail, car celui-ci peut sortir tôt)
-  const gb = $("#gb"); gb.replaceChildren(...msgs.toArray().slice(-40).map(m => h("li", { textContent: `${m.by} : ${m.text}` })));
+  items.forEach(x => {
+    const fut = x.year > 2026, lc = nLikes(x.id);
+    grid.append(h("li", {}, h("button", { className: "card" + (fut ? " fut" : ""), ariaCurrent: String(sel === x.id), onclick: () => go(x.id) },
+      h("div", { className: "card-top" }, h("span", { className: "e", textContent: x.e }), h("span", { className: "y", textContent: x.year + (fut ? " · Futur" : "") })),
+      h("b", { textContent: x.title }),
+      h("div", { className: "card-foot" }, h("span", { textContent: roomName(x.room) }), h("span", { textContent: (lc ? "❤️ " + lc : "🤍 0") + (x.seed ? "" : " · P2P") }))
+    )));
+  });
+  if (!items.length) grid.append(h("li", { textContent: "Aucune exposition ne correspond à ce filtre." }));
+
+  // livre d'or
+  const gb = $("#gb");
+  const mlist = msgs.toArray().slice(-40);
+  gb.replaceChildren(...(mlist.length ? mlist.map(m => h("li", {}, h("b", { textContent: m.by + " : " }), m.text)) : [h("li", { textContent: "Soyez le premier à signer le livre d'or !" })]));
   gb.scrollTop = gb.scrollHeight;
+
   // détail
   const d = $("#det"); d.replaceChildren();
   const cur = all().find(x => x.id === sel);
-  if (!cur) { d.append(h("p", { textContent: "Choisissez une exposition pour la découvrir, ou lancez la visite." }), h("button", { className: "p", textContent: "▶ Commencer la visite", onclick: () => list()[0] && go(list()[0].id) })); return; }
-  const L = list(), i = L.findIndex(x => x.id === cur.id);
-  d.append(h("h2", { textContent: `${cur.e} ${cur.title} (${cur.year})` }),
-    h("p", { textContent: cur.text }),
-    h("p", {}, h("span", { className: "b", textContent: ROOMS.find(r => r[0] === cur.room)?.[1] || "" }), " ",
-      cur.year > 2026 ? h("span", { className: "b", textContent: "souvenir du futur (fiction)" }) : "", " ",
-      cur.seed ? "" : h("span", { className: "b", textContent: "ajouté par " + cur.by }))
+  if (!cur) {
+    d.append(h("p", { style: "margin:0 0 .7rem", textContent: "Sélectionnez une exposition ci-dessus pour l'explorer, ou démarrez la visite guidée." }),
+      h("button", { className: "p", textContent: "▶ Commencer la visite", onclick: () => items[0] && go(items[0].id) }));
+    return;
+  }
+  const i = items.findIndex(x => x.id === cur.id), liked = likes.has(cur.id + "|" + uid);
+  d.append(
+    h("div", { className: "det-head" },
+      h("div", { className: "det-ico", textContent: cur.e }),
+      h("div", {}, h("h2", { style: "margin:0", textContent: `${cur.title} (${cur.year})` }),
+        h("div", { className: "row", style: "margin-top:.3rem" },
+          h("span", { className: "b", textContent: roomName(cur.room) }),
+          cur.year > 2026 ? h("span", { className: "b", textContent: "🚀 souvenir du futur (fiction)" }) : h("span", { className: "b", textContent: "📜 fait historique" }),
+          cur.seed ? "" : h("span", { className: "b", textContent: "ajouté par " + cur.by })
+        )
+      )
+    ),
+    h("p", { style: "margin:.4rem 0 .9rem;font-size:1.02rem", textContent: cur.text }),
+    h("div", { className: "row" },
+      h("button", { textContent: "◀ Précédente", disabled: i <= 0, onclick: () => go(items[i - 1].id) }),
+      h("button", { textContent: "Suivante ▶", disabled: i < 0 || i >= items.length - 1, onclick: () => go(items[i + 1].id) }),
+      h("button", { textContent: `${liked ? "❤️" : "🤍"} ${nLikes(cur.id)}`, ariaPressed: String(liked), ariaLabel: "J'aime cette exposition", onclick: () => liked ? likes.delete(cur.id + "|" + uid) : likes.set(cur.id + "|" + uid, true) }),
+      h("button", { textContent: sharing ? "📣 Je guide (arrêter)" : "📣 Guider les autres", ariaPressed: String(sharing), onclick: () => { sharing = !sharing; following = null; setAw(); render(); } }),
+      cur.seed ? "" : h("button", { textContent: "🙈 Masquer (pour moi)", onclick: () => { hidden.add(cur.id); ls("hidden", JSON.stringify([...hidden])); sel = null; render(); } })
+    )
   );
-  const liked = likes.has(cur.id + "|" + uid);
-  d.append(h("div", { className: "row" },
-    h("button", { textContent: "◀ Précédente", disabled: i <= 0, onclick: () => go(L[i - 1].id) }),
-    h("button", { textContent: "Suivante ▶", disabled: i < 0 || i >= L.length - 1, onclick: () => go(L[i + 1].id) }),
-    h("button", { textContent: `${liked ? "❤️" : "🤍"} ${nLikes(cur.id)}`, ariaPressed: String(liked), ariaLabel: "J'aime cette exposition", onclick: () => liked ? likes.delete(cur.id + "|" + uid) : likes.set(cur.id + "|" + uid, true) }),
-    h("button", { textContent: sharing ? "📣 Je guide (arrêter)" : "📣 Guider les autres", ariaPressed: String(sharing), onclick: () => { sharing = !sharing; following = null; setAw(); render(); } }),
-    cur.seed ? "" : h("button", { textContent: "🙈 Masquer (pour moi)", onclick: () => { hidden.add(cur.id); ls("hidden", JSON.stringify([...hidden])); sel = null; render(); } })));
 }
 
 doc.on("update", render); aw.on("change", render);
-prov.on("status", ({ connected }) => { const s = $("#st"); s.textContent = connected ? "signalisation OK" : "hors ligne (local)"; s.className = "b " + (connected ? "ok" : "ko"); });
+prov.on("status", ({ connected }) => { const s = $("#st"); s.replaceChildren(h("span", { className: "dot" }), connected ? "signalisation OK" : "hors ligne (local)"); s.className = "b " + (connected ? "ok" : "ko"); });
 
-// ---- formulaires ----
+// ---- formulaires & filtres ----
 $("#r").append(...ROOMS.map(([id, n]) => h("option", { value: id, textContent: n })));
+$("#q").oninput = e => { query = e.target.value.trim().toLowerCase(); render(); };
 $("#add").onsubmit = e => {
   e.preventDefault();
   const x = { id: uid + "-" + Date.now(), room: $("#r").value, year: Math.min(2046, Math.max(2006, +$("#y").value || 2030)), e: $("#e").value || "✨", title: $("#t").value.trim(), text: $("#x").value.trim(), by: name };
