@@ -12,9 +12,9 @@
   {
     "id": "sci-002",
     "title": "L'outil d'édition génétique CRISPR-Cas9",
-    "year": 2015,
+    "year": 2012,
     "category": "sciences-technologies",
-    "description": "Jennifer Doudna et Emmanuelle Charpentier publient une méthode simple et peu coûteuse pour couper l'ADN avec précision, adaptée de CRISPR-Cas9, un mécanisme naturel des bactéries. Cette « ciseau moléculaire » rend l'édition du génome accessible à des milliers de laboratoires dans le monde.",
+    "description": "Jennifer Doudna et Emmanuelle Charpentier publient une méthode simple et peu coûteuse pour couper l'ADN avec précision, adaptée de CRISPR-Cas9, un mécanisme naturel des bactéries. Ce « ciseau moléculaire » rend l'édition du génome accessible à des milliers de laboratoires dans le monde.",
     "impact": "Révolutionne la biologie et ouvre la voie aux thérapies génétiques contre les maladies héréditaires.",
     "image": "/images/sci-002.webp",
     "type": "historique"
@@ -44,7 +44,7 @@
     "title": "Un réacteur à fusion nucléaire pilote",
     "year": 2033,
     "category": "sciences-technologies",
-    "description": "Scénario imaginaire : un consortium international met en service le premier réacteur à fusion capable de produire durablement plus d'énergie qu'il n'en consomme. La chaleur des réactions de fusion est convertie en électricité et alimenter plusieurs villes pendant des années.",
+    "description": "Scénario imaginaire : un consortium international met en service le premier réacteur à fusion capable de produire durablement plus d'énergie qu'il n'en consomme. La chaleur des réactions de fusion est convertie en électricité et alimente plusieurs villes pendant des années.",
     "impact": "Scénario imaginaire : ouvrirait la voie à une énergie quasi illimitée et sans déchets radioactifs de longue durée.",
     "image": "/images/sci-005.webp",
     "type": "projection"
@@ -184,7 +184,7 @@
     "title": "Le rover Curiosity se pose sur Mars",
     "year": 2012,
     "category": "exploration-spatiale",
-    "description": "Après neuf mois de voyage, le rover Curiosity de la NASA atterrit le 6 août 2012 dans le cratère Gale, posé par une grue céleste inédite. Il analyse depuis le sol martien le climat ancien et la géologie de la planète, à la recherche d'environnements favorables à la vie passée.",
+    "description": "Après environ huit mois de voyage, le rover Curiosity de la NASA atterrit le 6 août 2012 dans le cratère Gale, posé par une grue céleste inédite. Il analyse depuis le sol martien le climat ancien et la géologie de la planète, à la recherche d'environnements favorables à la vie passée.",
     "impact": "Lance une décennie d'exploration martienne sans précédent et prépare le retour d'échantillons vers la Terre.",
     "image": "/images/esp-001.webp",
     "type": "historique"
@@ -194,7 +194,7 @@
     "title": "New Horizons survole Pluton",
     "year": 2015,
     "category": "exploration-spatiale",
-    "description": "Après neuf ans de voyage et 5,9 milliards de kilomètres, la sonde New Horizons de la NASA survole Pluton les 14 et 15 juillet 2015. Elle transmet les premières images détaillées de la planète naine, révélant des plaines de glace d'azote et des montagnes d'eau gelée.",
+    "description": "Après neuf ans de voyage et environ 5 milliards de kilomètres, la sonde New Horizons de la NASA survole Pluton le 14 juillet 2015. Elle transmet les premières images détaillées de la planète naine, révélant des plaines de glace d'azote et des montagnes d'eau gelée.",
     "impact": "Complète la reconnaissance visuelle de toutes les planètes du système solaire et ouvre l'exploration de la ceinture de Kuiper.",
     "image": "/images/esp-002.webp",
     "type": "historique"
@@ -241,10 +241,10 @@
   },
   {
     "id": "soc-001",
-    "title": "Facebook dépasse le milliard d'utilisateurs",
-    "year": 2009,
+    "title": "Facebook atteint le milliard d'utilisateurs",
+    "year": 2012,
     "category": "societe-culture-education",
-    "description": "En juin 2009, Facebook annonce avoir dépassé le milliard d'utilisateurs actifs, devenant ainsi le premier réseau social à atteindre cette taille. L'événement marque l'entrée définitive des relations sociales dans l'ère numérique de masse.",
+    "description": "En octobre 2012, Facebook annonce avoir atteint un milliard d'utilisateurs actifs mensuels, une première pour un réseau social. L'événement marque l'entrée définitive des relations sociales dans l'ère numérique de masse.",
     "impact": "Lance l'ère des plateformes sociales mondiales qui redéfinissent la communication, la culture et l'économie.",
     "image": "/images/soc-001.webp",
     "type": "historique"
@@ -255,7 +255,7 @@
     "year": 2018,
     "category": "societe-culture-education",
     "description": "Le règlement général sur la protection des données (RGPD) devient applicable le 25 mai 2018 dans toute l'Union européenne. Il impose aux entreprises une gestion transparente des données personnelles et donne aux citoyens de nouveaux droits, comme le droit à l'effacement et à la portabilité.",
-    "impact": "Devenu une référence mondiale, il incite les legislations de nombreux pays à renforcer la protection de la vie privée.",
+    "impact": "Devenu une référence mondiale, il incite les législations de nombreux pays à renforcer la protection de la vie privée.",
     "image": "/images/soc-002.webp",
     "type": "historique"
   },
@@ -274,7 +274,7 @@
     "title": "L'UE adopte le premier cadre mondial sur l'IA",
     "year": 2024,
     "category": "societe-culture-education",
-    "description": "Le Parlement et le Conseil de l'Union européenne adoptent le règlement sur l'intelligence artificielle (AI Act), qui entre en vigueur en août 2024. Ce texte classe les usages de l'IA selon leur niveau de risque et interdit les pratiques les plus dangers, comme la reconnaissance biométrique de masse.",
+    "description": "Le Parlement et le Conseil de l'Union européenne adoptent le règlement sur l'intelligence artificielle (AI Act), qui entre en vigueur en août 2024. Ce texte classe les usages de l'IA selon leur niveau de risque et interdit les pratiques les plus dangereuses, comme la notation sociale.",
     "impact": "Première réglementation complète au monde sur l'IA, elle sert de modèle pour encadrer une technologie en pleine expansion.",
     "image": "/images/soc-004.webp",
     "type": "historique"
@@ -294,7 +294,7 @@
     "title": "Le patrimoine mondial accessible en musées virtuels",
     "year": 2042,
     "category": "societe-culture-education",
-    "description": "Scénario imaginaire : des musées virtuels immersifs-numérisent les collections majeures de la planète et les rendent accessibles gratuitement, où que l'on se trouve. Des reproductions tridimensionnelles haute fidélité permettent de « voyager » dans les sites du patrimoine mondial sans se déplacer.",
+    "description": "Scénario imaginaire : des musées virtuels immersifs numérisent les collections majeures de la planète et les rendent accessibles gratuitement, où que l'on se trouve. Des reproductions tridimensionnelles haute fidélité permettent de « voyager » dans les sites du patrimoine mondial sans se déplacer.",
     "impact": "Scénario imaginaire : démocratiserait l'accès à la culture et au patrimoine pour tous les habitants de la Terre.",
     "image": "/images/soc-006.webp",
     "type": "projection"
