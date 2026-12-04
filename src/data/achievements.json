@@ -1,32 +1,152 @@
 [
   {
     "id": 1,
-    "title": "Découverte du boson de Higgs",
+    "title": "Le boson de Higgs observé au CERN",
     "year": 2012,
-    "category": "sciences",
-    "description": "Le CERN annonce l'observation d'une particule compatible avec le boson de Higgs.",
-    "impact": "Confirme un élément central du modèle standard de la physique.",
-    "image": "images/higgs.jpg",
+    "category": "sciences-technologies",
+    "description": "Le 4 juillet 2012, les équipes des expériences ATLAS et CMS du CERN annoncent indépendamment l’observation d’une nouvelle particule, autour de 125 GeV, compatible avec le boson de Higgs. L’analyse des collisions produites au Grand collisionneur de hadrons (LHC) confirme le résultat avec une forte significativité statistique.",
+    "impact": "Cette découverte confirme un élément essentiel du modèle standard et approfondit notre compréhension de l’origine de la masse des particules.",
+    "image": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1200&q=80",
     "type": "historique"
   },
   {
     "id": 2,
-    "title": "Atterrissage du rover Perseverance",
-    "year": 2021,
-    "category": "espace",
-    "description": "La NASA pose le rover Perseverance sur Mars.",
-    "impact": "Recherche de traces de vie ancienne et collecte d'échantillons.",
-    "image": "images/perseverance.jpg",
+    "title": "Les premières images du télescope James-Webb",
+    "year": 2022,
+    "category": "sciences-technologies",
+    "description": "Dévoilées en juillet 2022, les premières images scientifiques du James-Webb montrent des galaxies lointaines, des régions de formation stellaire et des nébuleuses. Sensible à l’infrarouge, le télescope développé par la NASA, l’ESA et l’Agence spatiale canadienne permet d’observer des objets obscurcis par la poussière et d’étudier certaines exoplanètes.",
+    "impact": "Son regard infrarouge permet d’étudier des objets très lointains et d’observer l’Univers sous un jour nouveau.",
+    "image": "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=80",
     "type": "historique"
   },
   {
     "id": 3,
-    "title": "Premier village permanent sur la Lune",
+    "title": "Des matériaux conçus par intelligence artificielle",
+    "year": 2032,
+    "category": "sciences-technologies",
+    "description": "Projection : des équipes de recherche pourraient s’appuyer sur l’intelligence artificielle pour explorer de vastes bibliothèques de structures atomiques, estimer leurs propriétés et sélectionner des matériaux à tester en laboratoire. Cette approche pourrait raccourcir certaines étapes de conception, mais les matériaux et leurs usages restent à imaginer.",
+    "impact": "Si ce scénario se concrétise, il pourrait accélérer la mise au point de matériaux plus légers, durables et économes en ressources.",
+    "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80",
+    "type": "projection"
+  },
+  {
+    "id": 4,
+    "title": "Les vaccins à ARN messager contre la COVID-19",
+    "year": 2020,
+    "category": "medecine-sante",
+    "description": "Au cours de 2020, plusieurs vaccins à ARN messager contre la COVID-19 obtiennent leurs premières autorisations et commencent à être distribués pendant une pandémie mondiale. Cette technologie fournit aux cellules une instruction temporaire pour produire un antigène du virus et déclencher une réponse immunitaire, sans modifier l’ADN.",
+    "impact": "Cette technologie a contribué à la réponse à la pandémie et a stimulé la recherche sur d’autres vaccins et traitements.",
+    "image": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80",
+    "type": "historique"
+  },
+  {
+    "id": 5,
+    "title": "Les premiers traitements CRISPR autorisés",
+    "year": 2023,
+    "category": "medecine-sante",
+    "description": "En novembre 2023, le Royaume-Uni puis les États-Unis autorisent Casgevy, premier traitement reposant sur l’édition génomique CRISPR. Les cellules souches sanguines du patient sont modifiées en laboratoire avant leur réinjection afin de réduire les crises douloureuses de la drépanocytose ; l’accès au traitement et le suivi à long terme restent essentiels.",
+    "impact": "Ces autorisations ouvrent une nouvelle étape pour les thérapies géniques, tout en soulignant l’importance d’un accès équitable et d’un suivi à long terme.",
+    "image": "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=1200&q=80",
+    "type": "historique"
+  },
+  {
+    "id": 6,
+    "title": "Des soins personnalisés accessibles à tous",
+    "year": 2038,
+    "category": "medecine-sante",
+    "description": "Projection : avec le consentement des personnes, des équipes de soins pourraient croiser antécédents, examens et facteurs de risque pour proposer des parcours de prévention individualisés. Ce scénario suppose un accès équitable aux soins, une décision partagée avec les professionnels et une protection stricte des données de santé.",
+    "impact": "Ce scénario pourrait améliorer la prévention et réduire les inégalités de santé, sous réserve de protéger les données personnelles.",
+    "image": "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=80",
+    "type": "projection"
+  },
+  {
+    "id": 7,
+    "title": "L’Accord de Paris sur le climat",
+    "year": 2015,
+    "category": "environnement",
+    "description": "Adopté à la COP21 à Paris en décembre 2015, l’Accord de Paris réunit presque tous les pays autour d’un cadre commun pour lutter contre le changement climatique. Il vise à maintenir la hausse moyenne de la température nettement sous 2 °C et à poursuivre les efforts pour la limiter à 1,5 °C, notamment grâce à des plans nationaux régulièrement révisés.",
+    "impact": "L’accord établit un objectif climatique commun et un mécanisme de contributions nationales révisées au fil du temps.",
+    "image": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80",
+    "type": "historique"
+  },
+  {
+    "id": 8,
+    "title": "Les énergies renouvelables franchissent un cap",
+    "year": 2023,
+    "category": "environnement",
+    "description": "En 2023, les énergies renouvelables couvrent pour la première fois 30 % de la production mondiale d’électricité, selon le bilan annuel d’Ember ; la progression est notamment portée par le solaire et l’éolien. Ce seuil concerne la production électrique, et non l’ensemble de la consommation énergétique mondiale.",
+    "impact": "Cette progression illustre l’essor de l’électricité bas carbone, tout en rappelant les défis du stockage et de l’accès à l’énergie.",
+    "image": "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=80",
+    "type": "historique"
+  },
+  {
+    "id": 9,
+    "title": "Des villes réparent leurs écosystèmes",
+    "year": 2034,
+    "category": "environnement",
+    "description": "Projection : les villes pourraient restaurer des continuités écologiques en désimperméabilisant certains sols, en revitalisant les berges et en reliant parcs et habitats. Les projets seraient conçus avec les habitants et suivis dans le temps afin de mesurer leurs effets sur la biodiversité et la résistance aux fortes chaleurs.",
+    "impact": "Si ces démarches aboutissent, elles pourraient renforcer la biodiversité et rendre les quartiers plus résilients face aux fortes chaleurs.",
+    "image": "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80",
+    "type": "projection"
+  },
+  {
+    "id": 10,
+    "title": "La sonde Rosetta accompagne une comète",
+    "year": 2014,
+    "category": "exploration-spatiale",
+    "description": "Après dix années de voyage, la sonde européenne Rosetta se met en orbite autour de la comète 67P/Churyumov–Gerasimenko en août 2014. En novembre, elle libère Philae, premier atterrisseur à se poser sur une comète ; celui-ci transmet des mesures de la surface avant d’entrer en hibernation.",
+    "impact": "L’étude rapprochée d’une comète apporte de nouvelles données sur les petits corps du système solaire.",
+    "image": "https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=1200&q=80",
+    "type": "historique"
+  },
+  {
+    "id": 11,
+    "title": "Perseverance explore le cratère Jezero",
+    "year": 2021,
+    "category": "exploration-spatiale",
+    "description": "Le rover Perseverance atterrit dans le cratère Jezero le 18 février 2021, où un ancien delta de rivière pourrait avoir préservé des traces d’environnements habitables. Il analyse les roches et les sols, puis collecte des échantillons conditionnés pour un éventuel retour sur Terre par une future mission.",
+    "impact": "La mission prépare l’étude future d’échantillons martiens sur Terre et approfondit la recherche de traces de vie ancienne.",
+    "image": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1200&q=80",
+    "type": "historique"
+  },
+  {
+    "id": 12,
+    "title": "Un village scientifique permanent sur la Lune",
     "year": 2041,
-    "category": "espace",
-    "description": "Scénario imaginaire : des équipes vivent en continu sur la Lune.",
-    "impact": "Prépare les futures missions habitées lointaines.",
-    "image": "images/lune.jpg",
+    "category": "exploration-spatiale",
+    "description": "Projection : des équipages pourraient effectuer des séjours scientifiques réguliers sur une base lunaire partagée, en s’appuyant sur des habitats pressurisés, des systèmes de recyclage et une production d’énergie locale. Cette perspective dépendrait de coopérations durables et de solutions encore à développer face aux radiations, à la poussière lunaire et au ravitaillement.",
+    "impact": "Ce scénario pourrait faire progresser les technologies de survie en milieu extrême et la coopération spatiale internationale.",
+    "image": "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=1200&q=80",
+    "type": "projection"
+  },
+  {
+    "id": 13,
+    "title": "Les Objectifs de développement durable adoptés",
+    "year": 2015,
+    "category": "societe-culture",
+    "description": "Adopté par les Nations unies en septembre 2015, le Programme 2030 rassemble 17 objectifs de développement durable couvrant la pauvreté, la santé, l’éducation, l’égalité et l’environnement. Il fournit un cadre commun aux États jusqu’en 2030 et fait de l’accès à une éducation de qualité un objectif spécifique.",
+    "impact": "Ce cadre commun rassemble les pays autour d’objectifs liés à l’éducation, à l’égalité et au développement humain.",
+    "image": "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=80",
+    "type": "historique"
+  },
+  {
+    "id": 14,
+    "title": "La culture reconnue comme bien public mondial",
+    "year": 2022,
+    "category": "societe-culture",
+    "description": "Réunie à Mexico en septembre 2022, la conférence MONDIACULT adopte une déclaration qui appelle à reconnaître la culture comme un bien public mondial. Les États y soulignent notamment le rôle des droits culturels, de la diversité et de la création dans les politiques de développement.",
+    "impact": "Cette reconnaissance renforce la place de la culture dans les politiques de développement durable et de coopération.",
+    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80",
+    "type": "historique"
+  },
+  {
+    "id": 15,
+    "title": "Des archives culturelles ouvertes à toutes et tous",
+    "year": 2042,
+    "category": "societe-culture",
+    "description": "Projection : des musées, des bibliothèques et des communautés pourraient bâtir un réseau d’archives numériques multilingues, accessibles et documentées dans plusieurs langues. Le modèle envisagé associerait un accès facilité au contrôle des communautés sur les savoirs sensibles, leurs conditions d’usage et leur transmission.",
+    "impact": "Ce scénario pourrait faciliter la transmission des savoirs et préserver une diversité de mémoires culturelles.",
+    "image": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=80",
     "type": "projection"
   }
 ]

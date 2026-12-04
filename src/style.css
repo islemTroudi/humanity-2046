@@ -1,1 +1,170 @@
+@config "../tailwind.config.js";
 @import "tailwindcss";
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-nuit font-texte text-white antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-titre;
+  }
+
+  ::selection {
+    background: #ffe15a;
+    color: #0a1c3d;
+  }
+}
+
+.app-shell {
+  --pointer-x: -1000px;
+  --pointer-y: -1000px;
+}
+
+.ambient-background {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(8, 20, 43, 0.42) 0%, rgba(8, 20, 43, 0.74) 62%, rgba(10, 28, 61, 0.96) 100%),
+    linear-gradient(90deg, rgba(6, 18, 40, 0.76) 0%, rgba(6, 18, 40, 0.28) 55%, rgba(10, 28, 61, 0.54) 100%),
+    url('/images/museum-background.png');
+  background-color: #0a1c3d;
+  background-position: center 24%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.ambient-background::before {
+  position: absolute;
+  inset: -5%;
+  background-image: radial-gradient(rgba(214, 227, 247, 0.34) 0.7px, transparent 1px);
+  background-size: 88px 88px;
+  content: '';
+  opacity: 0.16;
+  animation: ambient-drift 70s ease-in-out infinite alternate;
+}
+
+.pointer-glow {
+  position: fixed;
+  z-index: 1;
+  top: var(--pointer-y);
+  left: var(--pointer-x);
+  width: min(42vw, 36rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 225, 90, 0.08) 0%,
+    rgba(42, 106, 182, 0.055) 34%,
+    transparent 72%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: opacity 450ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pointer-glow {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .ambient-background {
+    background-image:
+      linear-gradient(180deg, rgba(8, 20, 43, 0.62) 0%, rgba(8, 20, 43, 0.82) 58%, rgba(10, 28, 61, 0.97) 100%),
+      linear-gradient(90deg, rgba(6, 18, 40, 0.58), rgba(10, 28, 61, 0.48)),
+      url('/images/museum-background.png');
+    background-position: 56% center;
+  }
+}
+
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.menu-enter-active,
+.menu-leave-active {
+  overflow: hidden;
+  transition: max-height 220ms ease, opacity 180ms ease, transform 180ms ease;
+}
+
+.menu-enter-from,
+.menu-leave-to {
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.menu-enter-to,
+.menu-leave-from {
+  max-height: 24rem;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stagger-grid > * {
+  animation: rise-in 480ms both;
+  animation-delay: calc(var(--card-index, 0) * 45ms);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ambient-drift {
+  from {
+    transform: translate3d(-0.4%, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(0.4%, 0.8%, 0) scale(1.025);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .pointer-glow {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
