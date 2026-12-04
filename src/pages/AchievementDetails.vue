@@ -256,9 +256,11 @@ watch(currentId, () => {
 .museum-atmosphere {
   background-color: #06122a;
   background-image:
-    radial-gradient(1000px 520px at 78% -5%, rgba(42, 107, 186, 0.34), transparent 65%),
-    radial-gradient(750px 460px at 15% 15%, rgba(23, 64, 122, 0.36), transparent 65%),
-    linear-gradient(180deg, #071530 0%, #0a1c3d 55%, #061128 100%);
+    linear-gradient(180deg, rgba(6, 18, 42, 0.72) 0%, rgba(10, 28, 61, 0.82) 55%, rgba(6, 17, 40, 0.9) 100%),
+    url('/images/museum-statue-bg.jpg');
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
 }
 
 .font-museum-title {
