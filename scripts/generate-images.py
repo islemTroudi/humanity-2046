@@ -18,13 +18,12 @@ OUT = os.path.join(ROOT, "public", "images")
 
 W, H = 800, 450
 
-PALETTES = {
-    "sciences-technologies": ((26, 27, 61), (88, 60, 160), (168, 85, 247)),
-    "medecine-sante": ((8, 47, 55), (13, 116, 110), (45, 212, 191)),
-    "environnement": ((6, 44, 24), (21, 87, 42), (74, 222, 128)),
-    "exploration-spatiale": ((5, 10, 30), (30, 41, 82), (129, 140, 248)),
-    "societe-culture-education": ((51, 24, 12), (154, 52, 18), (251, 191, 36)),
-}
+# Palette du site : fond #0A1C3D, cartes #17407A, accent #FFE15A, halo #2A6EBA
+BG_TOP = (10, 28, 61)        # #0A1C3D
+BG_BOTTOM = (23, 64, 122)    # #17407A
+ACCENT = (255, 225, 90)      # #FFE15A
+HALO = (42, 110, 186)        # #2A6EBA
+CARD = (23, 64, 122)         # #17407A
 
 LABELS = {
     "sciences-technologies": "Sciences & technologies",
@@ -125,19 +124,18 @@ def wrap_title(draw, title, font, max_w):
 
 def render(entry):
     cat = entry["category"]
-    top, mid, accent = PALETTES[cat]
     rng = random.Random(entry["id"])
 
-    img = gradient((W, H), top, mid).convert("RGBA")
+    img = gradient((W, H), BG_TOP, BG_BOTTOM).convert("RGBA")
     overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     od = ImageDraw.Draw(overlay)
 
-    # halos décoratifs
-    for _ in range(7):
+    # halos #2A6EBA + quelques touches #FFE15A
+    for i in range(7):
         x, y = rng.randint(-60, W + 60), rng.randint(-60, H + 60)
         r = rng.randint(60, 200)
-        shade = lerp(mid, (255, 255, 255), 0.06)
-        od.ellipse([x - r, y - r, x + r, y + r], fill=shade + (28,))
+        color = HALO if i % 3 else ACCENT
+        od.ellipse([x - r, y - r, x + r, y + r], fill=color + (30 if i % 3 else 16,))
     img = Image.alpha_composite(img, overlay)
 
     draw = ImageDraw.Draw(img)
@@ -148,21 +146,22 @@ def render(entry):
     pad = 14
     lw = draw.textlength(label, font=font_label)
     draw.rounded_rectangle([48, 42, 48 + lw + pad * 2, 42 + 44],
-                           radius=22, fill=accent + (220,), outline=(255, 255, 255, 90), width=2)
-    draw.text((48 + pad, 52), label, font=font_label, fill=(15, 15, 30, 235))
+                           radius=22, fill=CARD + (235,), outline=ACCENT + (160,), width=2)
+    draw.text((48 + pad, 52), label, font=font_label, fill=ACCENT + (255,))
 
     # badge type
     type_label = "PROJECTION" if entry["type"] == "projection" else "RÉALISATION"
     font_type = ImageFont.truetype(F_LABEL, 18)
     tw = draw.textlength(type_label, font=font_type)
     tx = W - 48 - tw - pad * 2
-    tcol = (251, 191, 36, 230) if entry["type"] == "projection" else (255, 255, 255, 160)
+    tcol = ACCENT + (255,) if entry["type"] == "projection" else (255, 255, 255, 170)
+    tfill = (10, 28, 61, 230) if entry["type"] == "projection" else (0, 0, 0, 0)
     draw.rounded_rectangle([tx, 46, tx + tw + pad * 2, 88], radius=21,
-                           outline=tcol, width=2)
+                           fill=tfill, outline=tcol, width=2)
     draw.text((tx + pad, 55), type_label, font=font_type, fill=tcol)
 
     # motif décoratif (dessiné avant le texte : il reste en arrière-plan)
-    draw_motif(draw, cat, (255, 255, 255, 190), W - 170, 245, 0.62)
+    draw_motif(draw, cat, ACCENT + (210,), W - 170, 245, 0.62)
 
     # titre
     font_title = ImageFont.truetype(F_TITLE, 38)
@@ -177,11 +176,11 @@ def render(entry):
         y += font_title.size + 8
 
     # séparateur
-    draw.line([70, y + 14, 300, y + 14], fill=accent + (255,), width=4)
+    draw.line([70, y + 14, 300, y + 14], fill=ACCENT + (255,), width=4)
 
     # année
     font_year = ImageFont.truetype(F_YEAR, 96)
-    draw.text((W - 210, H - 150), str(entry["year"]), font=font_year, fill=accent + (235,))
+    draw.text((W - 210, H - 150), str(entry["year"]), font=font_year, fill=ACCENT + (235,))
 
     # sous-titre "HUMANITY 2046"
     font_sub = ImageFont.truetype(F_LABEL, 20)
