@@ -3,6 +3,9 @@ import { ref, computed } from 'vue'
 const USERS_KEY = 'humanity-2046-users'
 const SESSION_KEY = 'humanity-2046-session'
 
+const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+const USERNAME_REGEX = /^[a-zA-Z0-9_-]{3,24}$/
+
 function readJson(key, fallback) {
   try {
     const raw = localStorage.getItem(key)
@@ -27,19 +30,37 @@ function saveSession(user) {
   }
 }
 
+export function isValidEmail(email) {
+  return EMAIL_REGEX.test(String(email || '').trim())
+}
+
+export function isValidUsername(username) {
+  return USERNAME_REGEX.test(String(username || '').trim())
+}
+
 export function useAuth() {
   const isAuthenticated = computed(() => Boolean(currentUser.value))
 
-  function signUp({ name, email, password }) {
-    const cleanName = String(name || '').trim()
+  function signUp({ firstName, username, email, password }) {
+    const cleanFirstName = String(firstName || '').trim()
+    const cleanUsername = String(username || '').trim()
     const cleanEmail = String(email || '').trim().toLowerCase()
     const cleanPassword = String(password || '')
 
-    if (cleanName.length < 2) {
-      return { ok: false, error: 'Le nom doit contenir au moins 2 caractères.' }
+    if (cleanFirstName.length < 2) {
+      return { ok: false, error: 'Le prénom doit contenir au moins 2 caractères.' }
     }
-    if (!cleanEmail.includes('@') || !cleanEmail.includes('.')) {
-      return { ok: false, error: 'Veuillez saisir une adresse e-mail valide.' }
+    if (!isValidUsername(cleanUsername)) {
+      return {
+        ok: false,
+        error: "Le nom d'utilisateur doit contenir 3 à 24 caractères (lettres, chiffres, _ ou -).",
+      }
+    }
+    if (!isValidEmail(cleanEmail)) {
+      return {
+        ok: false,
+        error: 'Adresse e-mail invalide (exemple : prenom@domaine.com).',
+      }
     }
     if (cleanPassword.length < 6) {
       return { ok: false, error: 'Le mot de passe doit contenir au moins 6 caractères.' }
@@ -49,10 +70,15 @@ export function useAuth() {
     if (users.some((u) => u.email === cleanEmail)) {
       return { ok: false, error: 'Un compte existe déjà avec cette adresse e-mail.' }
     }
+    if (users.some((u) => String(u.username || '').toLowerCase() === cleanUsername.toLowerCase())) {
+      return { ok: false, error: "Ce nom d'utilisateur est déjà utilisé." }
+    }
 
     const newUser = {
       id: `user-${Date.now()}`,
-      name: cleanName,
+      firstName: cleanFirstName,
+      name: cleanFirstName,
+      username: cleanUsername,
       email: cleanEmail,
       password: cleanPassword,
       createdAt: new Date().toISOString(),
@@ -64,26 +90,51 @@ export function useAuth() {
       return { ok: false, error: 'Impossible de sauvegarder le compte localement.' }
     }
 
-    saveSession({ id: newUser.id, name: newUser.name, email: newUser.email })
+    saveSession({
+      id: newUser.id,
+      firstName: newUser.firstName,
+      name: newUser.firstName,
+      username: newUser.username,
+      email: newUser.email,
+    })
     return { ok: true, user: currentUser.value }
   }
 
-  function signIn({ email, password }) {
-    const cleanEmail = String(email || '').trim().toLowerCase()
+  function signIn({ identifier, password }) {
+    const cleanIdentifier = String(identifier || '').trim().toLowerCase()
     const cleanPassword = String(password || '')
 
-    if (!cleanEmail || !cleanPassword) {
-      return { ok: false, error: 'Veuillez remplir votre e-mail et votre mot de passe.' }
+    if (!cleanIdentifier || !cleanPassword) {
+      return {
+        ok: false,
+        error: "Veuillez saisir votre e-mail ou nom d'utilisateur ainsi que votre mot de passe.",
+      }
+    }
+
+    if (cleanIdentifier.includes('@') && !isValidEmail(cleanIdentifier)) {
+      return { ok: false, error: 'Format d’adresse e-mail invalide.' }
     }
 
     const users = readJson(USERS_KEY, [])
-    const found = users.find((u) => u.email === cleanEmail && u.password === cleanPassword)
+    const found = users.find(
+      (u) =>
+        (u.email === cleanIdentifier ||
+          String(u.username || '').toLowerCase() === cleanIdentifier) &&
+        u.password === cleanPassword
+    )
 
     if (!found) {
-      return { ok: false, error: 'E-mail ou mot de passe incorrect.' }
+      return { ok: false, error: 'Identifiant ou mot de passe incorrect.' }
     }
 
-    saveSession({ id: found.id, name: found.name, email: found.email })
+    const displayName = found.firstName || found.name || found.username
+    saveSession({
+      id: found.id,
+      firstName: displayName,
+      name: displayName,
+      username: found.username,
+      email: found.email,
+    })
     return { ok: true, user: currentUser.value }
   }
 

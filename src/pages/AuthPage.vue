@@ -1,20 +1,25 @@
 <script setup>
-import { ref, watch } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { ArrowRight, Eye, EyeOff, Lock, Mail, User } from 'lucide-vue-next'
-import { useAuth } from '../composables/useAuth'
+import { ArrowRight, AtSign, CheckCircle2, Eye, EyeOff, Lock, Mail, User } from 'lucide-vue-next'
+import { useAuth, isValidEmail, isValidUsername } from '../composables/useAuth'
 
 const route = useRoute()
 const router = useRouter()
 const { signIn, signUp, isAuthenticated, currentUser, signOut } = useAuth()
 
 const mode = ref(route.path === '/inscription' ? 'signup' : 'signin')
-const name = ref('')
+const firstName = ref('')
+const username = ref('')
 const email = ref('')
+const identifier = ref('')
 const password = ref('')
 const showPassword = ref(false)
 const errorMsg = ref('')
 const successMsg = ref('')
+
+const emailValid = computed(() => isValidEmail(email.value))
+const usernameValid = computed(() => isValidUsername(username.value))
 
 watch(
   () => route.path,
@@ -38,8 +43,16 @@ function handleSubmit() {
 
   const result =
     mode.value === 'signup'
-      ? signUp({ name: name.value, email: email.value, password: password.value })
-      : signIn({ email: email.value, password: password.value })
+      ? signUp({
+          firstName: firstName.value,
+          username: username.value,
+          email: email.value,
+          password: password.value,
+        })
+      : signIn({
+          identifier: identifier.value,
+          password: password.value,
+        })
 
   if (!result.ok) {
     errorMsg.value = result.error
@@ -48,8 +61,8 @@ function handleSubmit() {
 
   successMsg.value =
     mode.value === 'signup'
-      ? `Bienvenue ${result.user.name} ! Votre passe visiteur est prêt.`
-      : `Connexion réussie. Bon retour ${result.user.name} !`
+      ? `Bienvenue ${result.user.firstName} (@${result.user.username}) !`
+      : `Connexion réussie. Bon retour ${result.user.firstName} !`
 
   setTimeout(() => {
     router.push('/chronologie')
@@ -66,7 +79,12 @@ function handleSubmit() {
           <User class="h-6 w-6" aria-hidden="true" />
         </div>
         <div class="space-y-1">
-          <h1 class="font-museum-title text-3xl text-white">{{ currentUser.name }}</h1>
+          <h1 class="font-museum-title text-3xl text-white">
+            {{ currentUser.firstName || currentUser.name }}
+          </h1>
+          <p v-if="currentUser.username" class="text-xs font-semibold text-[#FFE15A]">
+            @{{ currentUser.username }}
+          </p>
           <p class="text-sm text-[#B6C8F2]">{{ currentUser.email }}</p>
         </div>
         <div class="flex flex-col gap-2.5 pt-2">
@@ -121,36 +139,104 @@ function handleSubmit() {
           </button>
         </div>
 
-        <form class="space-y-4" @submit.prevent="handleSubmit">
-          <div v-if="mode === 'signup'" class="space-y-1.5">
-            <label for="auth-name" class="block text-xs font-medium text-[#B6C8F2]">
-              Nom complet
+        <form class="space-y-4" novalidate @submit.prevent="handleSubmit">
+          <!-- Champs Inscription -->
+          <template v-if="mode === 'signup'">
+            <div class="space-y-1.5">
+              <label for="auth-firstname" class="block text-xs font-medium text-[#B6C8F2]">
+                Prénom
+              </label>
+              <div class="relative">
+                <User class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#B6C8F2]" aria-hidden="true" />
+                <input
+                  id="auth-firstname"
+                  v-model="firstName"
+                  type="text"
+                  required
+                  placeholder="Ex : Aziz"
+                  class="w-full rounded-full border border-[#3F73B5]/60 bg-[#071530] py-2.5 pl-10 pr-4 text-sm text-white placeholder-[#B6C8F2]/50 focus:border-[#FFE15A] focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="auth-username" class="flex items-center justify-between text-xs font-medium text-[#B6C8F2]">
+                <span>Nom d'utilisateur (username)</span>
+                <span v-if="username" :class="usernameValid ? 'text-[#9BD6FF]' : 'text-[#FF9A6D]'">
+                  {{ usernameValid ? 'Valide' : '3–24 car. (a-z, 0-9, _, -)' }}
+                </span>
+              </label>
+              <div class="relative">
+                <AtSign class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#B6C8F2]" aria-hidden="true" />
+                <input
+                  id="auth-username"
+                  v-model="username"
+                  type="text"
+                  required
+                  placeholder="Ex : aziz_2046"
+                  class="w-full rounded-full border bg-[#071530] py-2.5 pl-10 pr-10 text-sm text-white placeholder-[#B6C8F2]/50 focus:outline-none"
+                  :class="
+                    username
+                      ? usernameValid
+                        ? 'border-[#9BD6FF]'
+                        : 'border-[#FF9A6D]'
+                      : 'border-[#3F73B5]/60 focus:border-[#FFE15A]'
+                  "
+                />
+                <CheckCircle2
+                  v-if="usernameValid"
+                  class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9BD6FF]"
+                  aria-hidden="true"
+                />
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="auth-email" class="flex items-center justify-between text-xs font-medium text-[#B6C8F2]">
+                <span>Adresse e-mail</span>
+                <span v-if="email" :class="emailValid ? 'text-[#9BD6FF]' : 'text-[#FF9A6D]'">
+                  {{ emailValid ? 'E-mail valide' : 'Format invalide' }}
+                </span>
+              </label>
+              <div class="relative">
+                <Mail class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#B6C8F2]" aria-hidden="true" />
+                <input
+                  id="auth-email"
+                  v-model="email"
+                  type="email"
+                  required
+                  placeholder="prenom@domaine.com"
+                  class="w-full rounded-full border bg-[#071530] py-2.5 pl-10 pr-10 text-sm text-white placeholder-[#B6C8F2]/50 focus:outline-none"
+                  :class="
+                    email
+                      ? emailValid
+                        ? 'border-[#9BD6FF]'
+                        : 'border-[#FF9A6D]'
+                      : 'border-[#3F73B5]/60 focus:border-[#FFE15A]'
+                  "
+                />
+                <CheckCircle2
+                  v-if="emailValid"
+                  class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9BD6FF]"
+                  aria-hidden="true"
+                />
+              </div>
+            </div>
+          </template>
+
+          <!-- Champ Connexion : E-mail ou Username -->
+          <div v-else class="space-y-1.5">
+            <label for="auth-identifier" class="block text-xs font-medium text-[#B6C8F2]">
+              E-mail ou nom d'utilisateur
             </label>
             <div class="relative">
               <User class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#B6C8F2]" aria-hidden="true" />
               <input
-                id="auth-name"
-                v-model="name"
+                id="auth-identifier"
+                v-model="identifier"
                 type="text"
                 required
-                placeholder="Ex : Aziz Zormati"
-                class="w-full rounded-full border border-[#3F73B5]/60 bg-[#071530] py-2.5 pl-10 pr-4 text-sm text-white placeholder-[#B6C8F2]/50 focus:border-[#FFE15A] focus:outline-none"
-              />
-            </div>
-          </div>
-
-          <div class="space-y-1.5">
-            <label for="auth-email" class="block text-xs font-medium text-[#B6C8F2]">
-              Adresse e-mail
-            </label>
-            <div class="relative">
-              <Mail class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#B6C8F2]" aria-hidden="true" />
-              <input
-                id="auth-email"
-                v-model="email"
-                type="email"
-                required
-                placeholder="visiteur@humanity2046.org"
+                placeholder="Ex : aziz_2046 ou prenom@domaine.com"
                 class="w-full rounded-full border border-[#3F73B5]/60 bg-[#071530] py-2.5 pl-10 pr-4 text-sm text-white placeholder-[#B6C8F2]/50 focus:border-[#FFE15A] focus:outline-none"
               />
             </div>
