@@ -47,8 +47,7 @@ export function attachWebSocket(httpServer) {
       return
     }
     if (url.pathname !== '/ws') {
-      socket.destroy()
-      return
+      return // autres chemins (ex. /signal) gérés par d'autres handlers
     }
 
     // Contrôle d'origine : seul le frontend autorisé peut ouvrir un canal.

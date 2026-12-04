@@ -8,6 +8,7 @@ import { achievements, getById, hasId, guideCache } from './data.js'
 import { guide, docAgent } from './ai.js'
 import { buildReport } from './check.js'
 import { attachWebSocket } from './ws.js'
+import { attachSignaling } from './signaling.js'
 import {
   BODY_LIMIT,
   DOCAGENT_BODY_LIMIT,
@@ -250,6 +251,7 @@ app.onError((err, c) => {
 // --- Démarrage -----------------------------------------------------------------
 const server = serve({ fetch: app.fetch, port: config.port })
 attachWebSocket(server)
+attachSignaling(server)
 
 console.log(`[humanity-2046] API prête sur http://localhost:${config.port}`)
 console.log(`[humanity-2046] ${achievements.length} expositions chargées, DB: ${config.dbPath}`)
