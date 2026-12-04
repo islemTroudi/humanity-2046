@@ -777,12 +777,17 @@ onBeforeUnmount(() => {
                 </button>
                 <button
                   type="button"
-                  class="inline-flex items-center gap-1.5 rounded-full bg-[#FFE15A] px-4 py-2 text-xs font-semibold text-[#0A1C3D] hover:bg-[#f7d43b]"
+                  class="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition"
+                  :class="
+                    autoPlaying
+                      ? 'border border-[#FF9A6D] bg-[#FF9A6D] text-[#0A1C3D] hover:bg-[#ff8a54]'
+                      : 'bg-[#FFE15A] text-[#0A1C3D] hover:bg-[#f7d43b]'
+                  "
                   @click="toggleAutoPlay"
                 >
                   <Pause v-if="autoPlaying" class="h-3.5 w-3.5" />
                   <Play v-else class="h-3.5 w-3.5" />
-                  {{ autoPlaying ? 'Pause' : 'Lecture auto' }}
+                  {{ autoPlaying ? 'Arrêter lecture auto' : 'Lecture auto' }}
                 </button>
                 <button
                   type="button"
@@ -840,6 +845,92 @@ onBeforeUnmount(() => {
         @focus-item="focusedId = $event"
       />
     </div>
+
+    <!-- Barre flottante de contrôle en bas d'écran pendant la visite / lecture auto -->
+    <Transition name="modal-fade">
+      <div
+        v-if="guidedActive && activeGuidedItem"
+        class="fixed bottom-4 left-1/2 z-40 w-[calc(100%-1.5rem)] max-w-3xl -translate-x-1/2 rounded-[20px] border border-[#FFE15A]/55 bg-[#0A1C3D]/95 p-3.5 shadow-2xl backdrop-blur-md sm:px-5"
+        role="region"
+        aria-label="Contrôle de la visite guidée"
+      >
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div class="min-w-0">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#9BD6FF]">
+              Étape {{ guidedIndex + 1 }} / {{ filteredItems.length }} · {{ activeGuidedItem.year }}
+            </p>
+            <p class="truncate text-sm font-semibold text-white">
+              {{ activeGuidedItem.title }}
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              aria-label="Étape précédente"
+              class="rounded-full border border-[#3F73B5] bg-[#142B45] p-2 text-white hover:border-white"
+              @click="prevStep"
+            >
+              <ChevronLeft class="h-4 w-4" />
+            </button>
+
+            <button
+              type="button"
+              class="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition"
+              :class="
+                autoPlaying
+                  ? 'border border-[#FF9A6D] bg-[#FF9A6D] text-[#0A1C3D] hover:bg-[#ff8a54]'
+                  : 'bg-[#FFE15A] text-[#0A1C3D] hover:bg-[#f7d43b]'
+              "
+              @click="toggleAutoPlay"
+            >
+              <Pause v-if="autoPlaying" class="h-3.5 w-3.5" />
+              <Play v-else class="h-3.5 w-3.5" />
+              {{ autoPlaying ? 'Arrêter lecture auto' : 'Lecture auto' }}
+            </button>
+
+            <button
+              type="button"
+              aria-label="Étape suivante"
+              class="rounded-full border border-[#3F73B5] bg-[#142B45] p-2 text-white hover:border-white"
+              @click="nextStep"
+            >
+              <ChevronRight class="h-4 w-4" />
+            </button>
+
+            <RouterLink
+              :to="`/realisation/${activeGuidedItem.id}`"
+              class="inline-flex items-center gap-1 rounded-full border border-[#9BD6FF] px-3 py-2 text-xs font-semibold text-[#9BD6FF] hover:bg-[#9BD6FF] hover:text-[#0A1C3D]"
+            >
+              Fiche
+              <ArrowRight class="h-3.5 w-3.5" />
+            </RouterLink>
+
+            <button
+              type="button"
+              aria-label="Quitter la visite guidée"
+              class="rounded-full border border-[#3F73B5]/60 p-2 text-[#B6C8F2] hover:border-white hover:text-white"
+              @click="stopGuidedTour"
+            >
+              <X class="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-[#142B45]"
+          role="progressbar"
+          :aria-valuenow="guidedProgress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        >
+          <div
+            class="h-full rounded-full bg-[#FFE15A] transition-all duration-500 ease-out"
+            :style="{ width: `${guidedProgress}%` }"
+          />
+        </div>
+      </div>
+    </Transition>
 
     <!-- Modale d'aperçu rapide -->
     <Transition name="modal-fade">
