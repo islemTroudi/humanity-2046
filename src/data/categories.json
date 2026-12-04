@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "sciences-technologies",
+    "name": "Sciences et technologies",
+    "description": "Des découvertes et inventions qui ont transformé notre compréhension du monde.",
+    "icon": "Atom",
+    "room": 1
+  },
+  {
+    "slug": "medecine-sante",
+    "name": "Médecine et santé",
+    "description": "Des avancées pour mieux prévenir, soigner et vivre en meilleure santé.",
+    "icon": "HeartPulse",
+    "room": 2
+  },
+  {
+    "slug": "environnement",
+    "name": "Environnement et développement durable",
+    "description": "Des initiatives et innovations pour préserver les équilibres du vivant.",
+    "icon": "Leaf",
+    "room": 3
+  },
+  {
+    "slug": "exploration-spatiale",
+    "name": "Exploration spatiale",
+    "description": "Les grandes étapes de notre exploration de l’espace et de ses mondes.",
+    "icon": "Rocket",
+    "room": 4
+  },
+  {
+    "slug": "societe-culture-education",
+    "name": "Société, culture et éducation",
+    "description": "Les idées, œuvres et outils qui rapprochent et émancipent les sociétés.",
+    "icon": "BookOpen",
+    "room": 5
+  }
+]
