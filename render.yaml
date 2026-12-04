@@ -1,0 +1,38 @@
+# Blueprint Render — API humanity-2046
+# Docs : https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: humanity-2046-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    # Démarrage avec heap plafonné : l'API reste très en dessous de 300 Mo.
+    startCommand: node --max-old-space-size=200 index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: FRONTEND_ORIGIN
+        sync: false # URL du frontend déployé (ex. https://humante-2046.onrender.com)
+      - key: AI_API_URL
+        sync: false
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_MODEL
+        sync: false
+      - key: AI_DAILY_CAP
+        value: "1000"
+      - key: ADMIN_TOKEN
+        sync: false # générer une longue chaîne aléatoire
+      - key: AUTH_SECRET
+        sync: false # générer une longue chaîne aléatoire (32+ octets)
+      - key: DB_PATH
+        value: /var/data/app.db
+    # Disque persistant : indispensable pour conserver comptes et favoris.
+    # Sans disque, le système de fichiers Render est éphémère et la base
+    # SQLite est réinitialisée à chaque déploiement/redémarrage.
+    disk:
+      name: humanity-data
+      mountPath: /var/data
+      sizeGB: 1
