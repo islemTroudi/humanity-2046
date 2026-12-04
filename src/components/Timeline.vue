@@ -193,12 +193,15 @@ onBeforeUnmount(() => {
     <!-- Ligne du temps interactive 2006–2046 -->
     <div
       v-if="items.length > 0"
-      class="space-y-4 rounded-[20px] border border-[#3F73B5]/45 bg-[#142B45] p-4 sm:p-5"
+      class="space-y-4 rounded-[20px] border border-[#3F73B5]/45 bg-[#0D224A]/75 p-4 backdrop-blur-md sm:p-5"
     >
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#B6C8F2]">
-          <Compass class="h-4 w-4 text-[#FFE15A]" aria-hidden="true" />
-          <span>Ligne du temps 2006 — 2046</span>
+        <div>
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#B6C8F2]">
+            <Compass class="h-4 w-4 text-[#FFE15A]" aria-hidden="true" />
+            <span>Ligne du temps 2006 — 2046</span>
+          </div>
+          <div class="mt-1 h-0.5 w-14 bg-[#FFE15A]" aria-hidden="true" />
         </div>
 
         <div class="flex flex-wrap gap-1.5 sm:gap-2">
@@ -309,8 +312,8 @@ onBeforeUnmount(() => {
         class="museum-reveal group relative flex cursor-pointer flex-col overflow-hidden rounded-[20px] border transition duration-300 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-[#FFE15A]"
         :class="[
           isProjection(item)
-            ? 'border-dashed border-[#FF9A6D]/70 bg-[#142B45] hover:border-[#FF9A6D]'
-            : 'border-[#3F73B5]/50 bg-[#17407A] hover:border-[#9BD6FF]',
+            ? 'border-dashed border-[#FF9A6D]/70 bg-[#0D224A]/85 hover:border-[#FF9A6D]'
+            : 'border-[#3F73B5]/50 bg-[#123363]/85 hover:border-[#9BD6FF]',
           activeId === item.id ? 'ring-2 ring-[#FFE15A]' : '',
           revealedIds[item.id] ? 'is-visible' : '',
         ]"
@@ -498,8 +501,8 @@ onBeforeUnmount(() => {
               :class="[
                 index % 2 === 0 ? 'md:ml-4' : 'md:order-1 md:mr-4',
                 isProjection(item)
-                  ? 'border-dashed border-[#FF9A6D]/75 bg-[#142B45] hover:border-[#FF9A6D]'
-                  : 'border-[#3F73B5]/55 bg-[#17407A] hover:border-[#9BD6FF]',
+                  ? 'border-dashed border-[#FF9A6D]/75 bg-[#0D224A]/85 hover:border-[#FF9A6D]'
+                  : 'border-[#3F73B5]/55 bg-[#123363]/85 hover:border-[#9BD6FF]',
                 activeId === item.id ? 'ring-2 ring-[#FFE15A]' : '',
               ]"
               @click="openAchievement(item.id)"

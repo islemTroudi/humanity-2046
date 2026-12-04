@@ -9,8 +9,10 @@ import {
   Info,
   LayoutGrid,
   ListTree,
+  Minus,
   Pause,
   Play,
+  Plus,
   RotateCcw,
   X,
 } from 'lucide-vue-next'
@@ -67,12 +69,44 @@ const availableCategories = computed(() => {
 })
 
 const periodPresets = [
-  { id: 'all', label: '2006–2046', start: 2006, end: 2046 },
-  { id: '2006-2015', label: '2006–2015', start: 2006, end: 2015 },
-  { id: '2016-2026', label: '2016–2026', start: 2016, end: 2026 },
-  { id: '2027-2036', label: '2027–2036 · Projection', start: 2027, end: 2036 },
-  { id: '2037-2046', label: '2037–2046 · Projection', start: 2037, end: 2046 },
+  { id: 'all', label: '2006–2046', sub: 'Tout', start: 2006, end: 2046, isFuture: false },
+  { id: '2006-2014', label: '2006–2014', sub: 'Ère fondatrice', start: 2006, end: 2014, isFuture: false },
+  { id: '2015-2019', label: '2015–2019', sub: 'Accélération', start: 2015, end: 2019, isFuture: false },
+  { id: '2020-2026', label: '2020–2026', sub: 'Tournant décisif', start: 2020, end: 2026, isFuture: false },
+  { id: '2027-2036', label: '2027–2036', sub: 'Demain proche', start: 2027, end: 2036, isFuture: true },
+  { id: '2037-2046', label: '2037–2046', sub: 'Horizon 2046', start: 2037, end: 2046, isFuture: true },
 ]
+
+const yearTicks = [2006, 2010, 2015, 2020, 2026, 2030, 2035, 2040, 2046]
+
+const periodCounts = computed(() =>
+  periodPresets.map((preset) => ({
+    ...preset,
+    count: allItems.value.filter(
+      (item) => item.year >= preset.start && item.year <= preset.end
+    ).length,
+  }))
+)
+
+const activeRangeHistoricalStyle = computed(() => {
+  const histStart = Math.max(2006, Number(startYear.value))
+  const histEnd = Math.min(2026, Number(endYear.value))
+  if (histEnd < histStart) return { left: '0%', width: '0%' }
+  return {
+    left: `${((histStart - 2006) / 40) * 100}%`,
+    width: `${((histEnd - histStart) / 40) * 100}%`,
+  }
+})
+
+const activeRangeProjectionStyle = computed(() => {
+  const projStart = Math.max(2026, Number(startYear.value))
+  const projEnd = Math.min(2046, Number(endYear.value))
+  if (projEnd <= projStart) return { left: '50%', width: '0%' }
+  return {
+    left: `${((projStart - 2006) / 40) * 100}%`,
+    width: `${((projEnd - projStart) / 40) * 100}%`,
+  }
+})
 
 function categoryLabel(catId) {
   return categoryLabels[catId] || categories.find((c) => c.id === catId)?.label || catId
@@ -82,6 +116,36 @@ function selectPeriod(preset) {
   selectedPeriod.value = preset.id
   startYear.value = preset.start
   endYear.value = preset.end
+}
+
+function onStartSliderInput(event) {
+  const val = Number(event.target.value)
+  startYear.value = Math.min(val, Number(endYear.value))
+}
+
+function onEndSliderInput(event) {
+  const val = Number(event.target.value)
+  endYear.value = Math.max(val, Number(startYear.value))
+}
+
+function stepStartYear(delta) {
+  const next = Math.min(Number(endYear.value), Math.max(2006, Number(startYear.value) + delta))
+  startYear.value = next
+}
+
+function stepEndYear(delta) {
+  const next = Math.max(Number(startYear.value), Math.min(2046, Number(endYear.value) + delta))
+  endYear.value = next
+}
+
+function jumpTick(tick) {
+  if (tick <= 2026) {
+    startYear.value = tick
+    if (endYear.value < tick) endYear.value = 2026
+  } else {
+    endYear.value = tick
+    if (startYear.value > tick) startYear.value = 2027
+  }
 }
 
 watch([startYear, endYear], ([minY, maxY]) => {
@@ -263,60 +327,63 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="museum-shell mx-auto max-w-6xl overflow-x-hidden rounded-[24px] border border-[#3F73B5]/35 bg-[#0A1C3D] p-3.5 shadow-2xl sm:p-8">
-    <div class="space-y-6">
-      <!-- En-tête éditorial « Nuit de Musée » avec anneau respirant -->
-      <header
-        class="relative overflow-hidden rounded-[20px] border border-[#3F73B5]/45 bg-[#142B45] p-5 sm:p-8"
-      >
-        <!-- Anneau lumineux signature (#FFE15A) animé -->
+  <!-- Plein écran sans cadre extérieur (-m-4 annule le padding p-4 de App.vue) -->
+  <div class="museum-shell museum-atmosphere -m-4 min-h-[calc(100vh-3.5rem)] w-[calc(100%+2rem)] overflow-x-hidden text-white">
+    <div class="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-8 lg:px-12">
+      <!-- En-tête pleine largeur inspiré de « Bienvenue en 2046 » -->
+      <header class="relative overflow-hidden py-4 sm:py-6">
+        <!-- Anneau lumineux signature (#FFE15A) inspiré de la statue de l'accueil -->
         <div
-          class="halo-ring pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full border-2 border-[#FFE15A]/70 sm:h-64 sm:w-64"
+          class="halo-ring pointer-events-none absolute -right-10 -top-6 h-52 w-52 rounded-full border-2 border-[#FFE15A]/75 sm:right-6 sm:top-0 sm:h-72 sm:w-72"
           aria-hidden="true"
         >
-          <span class="halo-satellite absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FFE15A]" />
+          <span class="absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FFE15A]" />
         </div>
-        <div
-          class="pointer-events-none absolute right-10 top-10 h-32 w-32 rounded-full bg-[#2A6BBA]/25 blur-2xl"
-          aria-hidden="true"
-        />
 
-        <div class="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div class="space-y-3">
-            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#9BD6FF]">
-              Musée virtuel du futur · Humanity 2046
-            </p>
-            <h1 class="font-museum-title text-3xl leading-tight text-white sm:text-5xl">
-              Chronologie 2006 – 2046
+        <div class="relative flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div class="space-y-4">
+            <div class="space-y-1.5">
+              <p class="text-sm font-medium tracking-wide text-[#B6C8F2]">
+                Musée virtuel du futur
+              </p>
+              <div class="h-0.5 w-16 bg-[#FFE15A]" aria-hidden="true" />
+            </div>
+
+            <h1 class="font-museum-title text-4xl leading-none text-white sm:text-6xl">
+              Chronologie
+              <span class="block text-[#FFE15A] sm:inline">2006 – 2046</span>
             </h1>
-            <p class="max-w-2xl text-sm leading-relaxed text-[#B6C8F2] sm:text-base">
-              Voyagez à travers quarante ans de réussites humaines, des avancées historiques aux
-              projections imaginaires de demain.
+
+            <p class="max-w-2xl text-base leading-relaxed text-[#B6C8F2]">
+              Explorez les grandes réussites de l'Humanité de 2006 à 2046 à travers quarante ans
+              d'histoire scientifique, culturelle et de projections prospectives.
             </p>
           </div>
 
-          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2">
-            <div class="rounded-[16px] border border-[#3F73B5]/40 bg-[#0A1C3D]/80 px-4 py-3">
+          <!-- Compteurs transparents style verre bleu mat -->
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:w-[24rem] lg:grid-cols-2">
+            <div class="rounded-[18px] border border-[#3F73B5]/45 bg-[#0D224A]/70 px-4 py-3 backdrop-blur-sm">
               <p class="text-xs text-[#B6C8F2]">Œuvres visibles</p>
               <p class="font-museum-title mt-0.5 text-2xl text-white">{{ stats.total }}</p>
             </div>
-            <div class="rounded-[16px] border border-[#9BD6FF]/45 bg-[#0A1C3D]/80 px-4 py-3">
+            <div class="rounded-[18px] border border-[#9BD6FF]/45 bg-[#0D224A]/70 px-4 py-3 backdrop-blur-sm">
               <p class="text-xs text-[#9BD6FF]">Historiques</p>
               <p class="font-museum-title mt-0.5 text-2xl text-[#9BD6FF]">{{ stats.historique }}</p>
             </div>
-            <div class="rounded-[16px] border border-dashed border-[#FF9A6D]/70 bg-[#0A1C3D]/80 px-4 py-3">
+            <div class="rounded-[18px] border border-dashed border-[#FF9A6D]/70 bg-[#0D224A]/70 px-4 py-3 backdrop-blur-sm">
               <p class="text-xs text-[#FF9A6D]">Projections</p>
               <p class="font-museum-title mt-0.5 text-2xl text-[#FF9A6D]">{{ stats.projection }}</p>
             </div>
-            <div class="rounded-[16px] border border-[#FFE15A]/50 bg-[#0A1C3D]/80 px-4 py-3">
+            <div class="rounded-[18px] border border-[#FFE15A]/55 bg-[#0D224A]/70 px-4 py-3 backdrop-blur-sm">
               <p class="text-xs text-[#FFE15A]">Favoris</p>
               <p class="font-museum-title mt-0.5 text-2xl text-[#FFE15A]">{{ favoritesCount }}</p>
             </div>
           </div>
         </div>
 
+        <!-- Distinction Fait historique / Projection fidèle au bas de l'accueil -->
         <div
-          class="relative mt-6 flex flex-col gap-3 rounded-[16px] border border-[#3F73B5]/40 bg-[#0A1C3D]/80 p-4 sm:flex-row sm:items-center sm:justify-between"
+          class="relative mt-6 flex flex-col gap-3 rounded-[18px] border border-[#3F73B5]/40 bg-[#0D224A]/75 p-4 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between"
           role="note"
         >
           <div class="flex items-start gap-2.5 text-xs leading-relaxed text-[#B6C8F2] sm:text-sm">
@@ -327,20 +394,20 @@ onBeforeUnmount(() => {
             </span>
           </div>
           <div class="flex shrink-0 flex-wrap items-center gap-2">
-            <span class="rounded-full bg-[#9BD6FF] px-3 py-1 text-xs font-semibold text-[#0A1C3D]">
-              2006 – 2026 · Faits historiques
+            <span class="rounded-full bg-[#9BD6FF] px-3.5 py-1 text-xs font-semibold text-[#0A1C3D]">
+              2006 – 2026 : Faits historiques
             </span>
-            <span class="rounded-full border border-dashed border-[#FF9A6D] px-3 py-1 text-xs font-semibold text-[#FF9A6D]">
-              2027 – 2046 · Projections imaginaires
+            <span class="rounded-full border border-dashed border-[#FF9A6D] px-3.5 py-1 text-xs font-semibold text-[#FF9A6D]">
+              2027 – 2046 : Projections imaginaires
             </span>
           </div>
         </div>
       </header>
 
-      <!-- Recherche et filtres -->
+      <!-- Station de recherche & filtre de période réel -->
       <section
         aria-label="Recherche et filtres de la chronologie"
-        class="space-y-5 rounded-[20px] border border-[#3F73B5]/45 bg-[#142B45] p-4 sm:p-6"
+        class="space-y-6 rounded-[20px] border border-[#3F73B5]/45 bg-[#0D224A]/75 p-5 backdrop-blur-md sm:p-7"
       >
         <SearchBar v-model="searchQuery" :result-count="filteredItems.length" />
 
@@ -358,7 +425,7 @@ onBeforeUnmount(() => {
                 :class="
                   selectedType === 'all'
                     ? 'border-[#FFE15A] bg-[#FFE15A] text-[#0A1C3D]'
-                    : 'border-[#3F73B5]/60 bg-[#0A1C3D]/70 text-white hover:border-[#9BD6FF]'
+                    : 'border-[#3F73B5]/60 bg-[#071530]/80 text-white hover:border-[#9BD6FF]'
                 "
                 @click="selectedType = 'all'"
               >
@@ -371,7 +438,7 @@ onBeforeUnmount(() => {
                 :class="
                   selectedType === 'historique'
                     ? 'border-[#9BD6FF] bg-[#9BD6FF] text-[#0A1C3D]'
-                    : 'border-[#9BD6FF]/50 bg-[#0A1C3D]/70 text-[#9BD6FF] hover:border-[#9BD6FF]'
+                    : 'border-[#9BD6FF]/50 bg-[#071530]/80 text-[#9BD6FF] hover:border-[#9BD6FF]'
                 "
                 @click="selectedType = 'historique'"
               >
@@ -384,7 +451,7 @@ onBeforeUnmount(() => {
                 :class="
                   selectedType === 'projection'
                     ? 'border-[#FF9A6D] bg-[#FF9A6D] text-[#0A1C3D]'
-                    : 'border-[#FF9A6D]/75 bg-[#0A1C3D]/70 text-[#FF9A6D] hover:border-[#FF9A6D]'
+                    : 'border-[#FF9A6D]/75 bg-[#071530]/80 text-[#FF9A6D] hover:border-[#FF9A6D]'
                 "
                 @click="selectedType = 'projection'"
               >
@@ -404,7 +471,7 @@ onBeforeUnmount(() => {
             <select
               id="category-filter"
               v-model="selectedCategory"
-              class="w-full rounded-full border border-[#3F73B5]/60 bg-[#0A1C3D] px-4 py-2 text-sm text-white focus:border-[#FFE15A] focus:outline-none focus:ring-2 focus:ring-[#FFE15A]/25"
+              class="w-full rounded-full border border-[#3F73B5]/60 bg-[#071530] px-4 py-2 text-sm text-white focus:border-[#FFE15A] focus:outline-none focus:ring-2 focus:ring-[#FFE15A]/25"
             >
               <option value="all">Toutes les salles (5 thèmes)</option>
               <option v-for="cat in availableCategories" :key="cat.id" :value="cat.id">
@@ -421,7 +488,7 @@ onBeforeUnmount(() => {
             <div class="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                class="inline-flex items-center gap-1.5 rounded-full border border-[#3F73B5]/60 bg-[#0A1C3D] px-3 py-2 text-xs font-semibold text-white transition hover:border-[#9BD6FF]"
+                class="inline-flex items-center gap-1.5 rounded-full border border-[#3F73B5]/60 bg-[#071530] px-3 py-2 text-xs font-semibold text-white transition hover:border-[#9BD6FF]"
                 @click="sortOrder = sortOrder === 'asc' ? 'desc' : 'asc'"
               >
                 <ArrowUpDown class="h-3.5 w-3.5 text-[#9BD6FF]" aria-hidden="true" />
@@ -429,7 +496,7 @@ onBeforeUnmount(() => {
               </button>
 
               <div
-                class="inline-flex rounded-full border border-[#3F73B5]/60 bg-[#0A1C3D] p-0.5"
+                class="inline-flex rounded-full border border-[#3F73B5]/60 bg-[#071530] p-0.5"
                 role="group"
                 aria-label="Mode d'affichage"
               >
@@ -462,7 +529,7 @@ onBeforeUnmount(() => {
                 :class="
                   onlyFavorites
                     ? 'border-[#FFE15A] bg-[#FFE15A] text-[#0A1C3D]'
-                    : 'border-[#3F73B5]/60 bg-[#0A1C3D] text-white hover:border-[#FFE15A]'
+                    : 'border-[#3F73B5]/60 bg-[#071530] text-white hover:border-[#FFE15A]'
                 "
                 @click="onlyFavorites = !onlyFavorites"
               >
@@ -477,74 +544,200 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
-        <!-- Périodes & curseurs -->
-        <div class="space-y-3 border-t border-[#3F73B5]/35 pt-4">
+        <!-- FILTRE PAR PÉRIODE RÉEL (Époques historiques + Double curseur unifié 2006–2046) -->
+        <div class="space-y-4 border-t border-[#3F73B5]/35 pt-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-semibold uppercase tracking-wider text-[#B6C8F2]">
-              Filtrer par période
-            </span>
+            <div>
+              <h2 class="font-museum-title text-xl text-white">Filtrer par période</h2>
+              <div class="mt-1 h-0.5 w-14 bg-[#FFE15A]" aria-hidden="true" />
+            </div>
+
             <button
               v-if="hasActiveFilters"
               type="button"
-              class="inline-flex items-center gap-1 text-xs font-medium text-[#FFE15A] hover:underline focus:outline-none"
+              class="inline-flex items-center gap-1.5 rounded-full border border-[#FFE15A]/50 bg-[#071530] px-3.5 py-1.5 text-xs font-medium text-[#FFE15A] transition hover:bg-[#FFE15A] hover:text-[#0A1C3D]"
               @click="resetFilters"
             >
               <RotateCcw class="h-3.5 w-3.5" aria-hidden="true" />
-              Réinitialiser les filtres
+              Réinitialiser
             </button>
           </div>
 
-          <div class="flex flex-wrap gap-2">
+          <!-- Cartes d'époques réelles -->
+          <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
             <button
-              v-for="preset in periodPresets"
+              v-for="preset in periodCounts"
               :key="preset.id"
               type="button"
               :aria-pressed="selectedPeriod === preset.id"
-              class="rounded-full border px-3.5 py-1.5 text-xs font-medium transition hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[#FFE15A]"
+              class="flex flex-col items-start rounded-[16px] border px-3.5 py-2.5 text-left transition hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[#FFE15A]"
               :class="
                 selectedPeriod === preset.id
                   ? 'border-[#FFE15A] bg-[#FFE15A] text-[#0A1C3D]'
-                  : 'border-[#3F73B5]/50 bg-[#0A1C3D]/70 text-[#B6C8F2] hover:border-white hover:text-white'
+                  : preset.isFuture
+                    ? 'border-dashed border-[#FF9A6D]/60 bg-[#071530]/75 text-white hover:border-[#FF9A6D]'
+                    : 'border-[#3F73B5]/55 bg-[#071530]/75 text-white hover:border-[#9BD6FF]'
               "
               @click="selectPeriod(preset)"
             >
-              {{ preset.label }}
+              <div class="flex w-full items-center justify-between gap-1">
+                <span class="text-xs font-bold">{{ preset.label }}</span>
+                <span
+                  class="rounded-full px-1.5 py-0.5 text-[10px] font-semibold"
+                  :class="
+                    selectedPeriod === preset.id
+                      ? 'bg-[#0A1C3D]/15 text-[#0A1C3D]'
+                      : 'bg-[#17407A] text-[#B6C8F2]'
+                  "
+                >
+                  {{ preset.count }}
+                </span>
+              </div>
+              <span
+                class="mt-0.5 text-[11px]"
+                :class="
+                  selectedPeriod === preset.id
+                    ? 'text-[#0A1C3D]/80'
+                    : preset.isFuture
+                      ? 'text-[#FF9A6D]'
+                      : 'text-[#B6C8F2]'
+                "
+              >
+                {{ preset.sub }}
+              </span>
             </button>
           </div>
 
-          <div class="grid gap-4 rounded-[16px] border border-[#3F73B5]/35 bg-[#0A1C3D]/70 p-4 sm:grid-cols-2">
-            <label class="flex flex-col gap-1.5 text-xs text-[#B6C8F2]">
-              <span class="flex justify-between font-medium">
-                <span>Année de début</span>
-                <strong class="text-[#9BD6FF]">{{ startYear }}</strong>
+          <!-- Double curseur unifié sur une seule frise 2006 — 2026 — 2046 -->
+          <div class="rounded-[18px] border border-[#3F73B5]/40 bg-[#071530]/85 p-4 sm:p-5">
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-medium text-[#B6C8F2]">De</span>
+                <div class="inline-flex items-center gap-1 rounded-full border border-[#9BD6FF]/60 bg-[#0D224A] px-2 py-1">
+                  <button
+                    type="button"
+                    aria-label="Diminuer l'année de début"
+                    class="rounded-full p-0.5 text-[#9BD6FF] hover:bg-[#17407A]"
+                    @click="stepStartYear(-1)"
+                  >
+                    <Minus class="h-3 w-3" />
+                  </button>
+                  <span class="min-w-[3rem] text-center text-sm font-bold text-[#9BD6FF]">
+                    {{ startYear }}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label="Augmenter l'année de début"
+                    class="rounded-full p-0.5 text-[#9BD6FF] hover:bg-[#17407A]"
+                    @click="stepStartYear(1)"
+                  >
+                    <Plus class="h-3 w-3" />
+                  </button>
+                </div>
+
+                <span class="text-xs font-medium text-[#B6C8F2]">à</span>
+                <div class="inline-flex items-center gap-1 rounded-full border border-dashed border-[#FF9A6D]/75 bg-[#0D224A] px-2 py-1">
+                  <button
+                    type="button"
+                    aria-label="Diminuer l'année de fin"
+                    class="rounded-full p-0.5 text-[#FF9A6D] hover:bg-[#17407A]"
+                    @click="stepEndYear(-1)"
+                  >
+                    <Minus class="h-3 w-3" />
+                  </button>
+                  <span class="min-w-[3rem] text-center text-sm font-bold text-[#FF9A6D]">
+                    {{ endYear }}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label="Augmenter l'année de fin"
+                    class="rounded-full p-0.5 text-[#FF9A6D] hover:bg-[#17407A]"
+                    @click="stepEndYear(1)"
+                  >
+                    <Plus class="h-3 w-3" />
+                  </button>
+                </div>
+              </div>
+
+              <span class="text-xs font-medium text-[#B6C8F2]">
+                Fenêtre : <strong class="text-white">{{ endYear - startYear + 1 }} ans</strong> ·
+                <strong class="text-[#FFE15A]">{{ filteredItems.length }} œuvre{{ filteredItems.length > 1 ? 's' : '' }}</strong>
               </span>
+            </div>
+
+            <!-- Piste unifiée style maquette -->
+            <div class="relative py-3">
+              <!-- Ligne de fond : moitié gauche pleine, moitié droite pointillée -->
+              <div class="relative h-2 w-full rounded-full bg-[#142B45]">
+                <div
+                  class="pointer-events-none absolute right-0 top-1/2 h-0 w-1/2 -translate-y-1/2 border-t-2 border-dashed border-[#FF9A6D]/45"
+                />
+
+                <!-- Segment historique sélectionné -->
+                <div
+                  class="pointer-events-none absolute inset-y-0 rounded-l-full bg-[#9BD6FF] transition-all duration-150"
+                  :style="activeRangeHistoricalStyle"
+                />
+                <!-- Segment projection sélectionné -->
+                <div
+                  class="pointer-events-none absolute inset-y-0 rounded-r-full border-y border-dashed border-[#FF9A6D] bg-[#FF9A6D]/35 transition-all duration-150"
+                  :style="activeRangeProjectionStyle"
+                />
+
+                <!-- Point jaune 2026 comme sur la maquette -->
+                <div
+                  class="pointer-events-none absolute left-1/2 top-1/2 z-10 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FFE15A] shadow-[0_0_12px_rgba(255,225,90,0.85)]"
+                />
+              </div>
+
+              <!-- Deux curseurs superposés synchronisés -->
               <input
-                v-model.number="startYear"
+                :value="startYear"
                 type="range"
                 min="2006"
                 max="2046"
-                class="w-full accent-[#9BD6FF]"
+                aria-label="Année de début de la période"
+                class="dual-range dual-range-start"
+                @input="onStartSliderInput"
               />
-            </label>
-            <label class="flex flex-col gap-1.5 text-xs text-[#B6C8F2]">
-              <span class="flex justify-between font-medium">
-                <span>Année de fin</span>
-                <strong class="text-[#FF9A6D]">{{ endYear }}</strong>
-              </span>
               <input
-                v-model.number="endYear"
+                :value="endYear"
                 type="range"
                 min="2006"
                 max="2046"
-                class="w-full accent-[#FF9A6D]"
+                aria-label="Année de fin de la période"
+                class="dual-range dual-range-end"
+                @input="onEndSliderInput"
               />
-            </label>
+            </div>
+
+            <!-- Repères d'années cliquables -->
+            <div class="mt-2 flex items-center justify-between gap-1 text-[11px]">
+              <button
+                v-for="tick in yearTicks"
+                :key="tick"
+                type="button"
+                class="rounded px-1 py-0.5 font-medium transition hover:text-white"
+                :class="
+                  tick === 2026
+                    ? 'font-bold text-[#FFE15A]'
+                    : tick >= startYear && tick <= endYear
+                      ? tick <= 2026
+                        ? 'text-[#9BD6FF]'
+                        : 'text-[#FF9A6D]'
+                      : 'text-[#B6C8F2]/50'
+                "
+                @click="jumpTick(tick)"
+              >
+                {{ tick }}
+              </button>
+            </div>
           </div>
         </div>
 
         <!-- Visite chronologique guidée -->
         <div
-          class="space-y-3 rounded-[16px] border border-[#3F73B5]/45 bg-[#17407A]/65 p-4"
+          class="space-y-3 rounded-[18px] border border-[#3F73B5]/45 bg-[#142B45]/90 p-4"
         >
           <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div class="space-y-0.5">
@@ -557,7 +750,7 @@ onBeforeUnmount(() => {
                 <span class="ml-2 hidden text-[#B6C8F2] sm:inline">(touches ← / →)</span>
               </p>
               <p v-else class="text-xs text-[#B6C8F2]">
-                Parcourez étape par étape ou en lecture automatique les œuvres affichées.
+                Parcourez étape par étape ou en lecture automatique les œuvres de la période choisie.
               </p>
             </div>
 
@@ -577,7 +770,7 @@ onBeforeUnmount(() => {
                 <button
                   type="button"
                   aria-label="Étape précédente"
-                  class="rounded-full border border-[#3F73B5] bg-[#0A1C3D] p-2 text-white hover:border-white"
+                  class="rounded-full border border-[#3F73B5] bg-[#071530] p-2 text-white hover:border-white"
                   @click="prevStep"
                 >
                   <ChevronLeft class="h-4 w-4" />
@@ -594,7 +787,7 @@ onBeforeUnmount(() => {
                 <button
                   type="button"
                   aria-label="Étape suivante"
-                  class="rounded-full border border-[#3F73B5] bg-[#0A1C3D] p-2 text-white hover:border-white"
+                  class="rounded-full border border-[#3F73B5] bg-[#071530] p-2 text-white hover:border-white"
                   @click="nextStep"
                 >
                   <ChevronRight class="h-4 w-4" />
@@ -620,7 +813,7 @@ onBeforeUnmount(() => {
 
           <div
             v-if="guidedActive"
-            class="h-1.5 w-full overflow-hidden rounded-full bg-[#0A1C3D]"
+            class="h-1.5 w-full overflow-hidden rounded-full bg-[#071530]"
             role="progressbar"
             :aria-valuenow="guidedProgress"
             aria-valuemin="0"
@@ -648,11 +841,11 @@ onBeforeUnmount(() => {
       />
     </div>
 
-    <!-- Modale d'aperçu rapide avec transition douce -->
+    <!-- Modale d'aperçu rapide -->
     <Transition name="modal-fade">
       <div
         v-if="previewItem"
-        class="fixed inset-0 z-50 flex items-center justify-center bg-[#060E1F]/80 p-4 backdrop-blur-sm"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-[#040B1A]/85 p-4 backdrop-blur-sm"
         role="dialog"
         aria-modal="true"
         :aria-labelledby="`preview-title-${previewItem.id}`"
@@ -661,7 +854,7 @@ onBeforeUnmount(() => {
         <div
           class="modal-card relative w-full max-w-xl overflow-hidden rounded-[20px] border border-[#3F73B5]/60 bg-[#142B45] shadow-2xl"
         >
-          <div class="relative h-48 w-full bg-[#0B132B]">
+          <div class="relative h-48 w-full bg-[#071530]">
             <img
               v-if="previewItem.image && !previewImageFailed[previewItem.id]"
               :src="imageSrc(previewItem.image)"
@@ -671,7 +864,7 @@ onBeforeUnmount(() => {
             />
             <div
               v-else
-              class="relative flex h-full w-full items-end overflow-hidden bg-[#0B132B] p-6"
+              class="relative flex h-full w-full items-end overflow-hidden bg-[#071530] p-6"
             >
               <div
                 class="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full border-2 border-[#FFE15A]/55"
@@ -758,6 +951,14 @@ onBeforeUnmount(() => {
   font-family: 'Outfit', system-ui, -apple-system, sans-serif;
 }
 
+.museum-atmosphere {
+  background-color: #06122a;
+  background-image:
+    radial-gradient(1000px 520px at 78% -5%, rgba(42, 107, 186, 0.34), transparent 65%),
+    radial-gradient(750px 460px at 15% 15%, rgba(23, 64, 122, 0.36), transparent 65%),
+    linear-gradient(180deg, #071530 0%, #0a1c3d 55%, #061128 100%);
+}
+
 .font-museum-title {
   font-family: 'Abril Fatface', Georgia, 'Times New Roman', serif;
   font-weight: 400;
@@ -777,6 +978,64 @@ onBeforeUnmount(() => {
 
 .halo-ring {
   animation: haloBreathe 18s linear infinite;
+}
+
+/* Double range slider unifié sur une seule frise */
+.dual-range {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  transform: translateY(-50%);
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  pointer-events: none;
+  margin: 0;
+  height: 24px;
+}
+
+.dual-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  cursor: grab;
+  border: 2px solid #0a1c3d;
+  transition: transform 0.15s ease;
+}
+
+.dual-range::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+.dual-range-start::-webkit-slider-thumb {
+  background: #9bd6ff;
+  box-shadow: 0 0 0 3px rgba(155, 214, 255, 0.25);
+}
+
+.dual-range-end::-webkit-slider-thumb {
+  background: #ff9a6d;
+  box-shadow: 0 0 0 3px rgba(255, 154, 109, 0.25);
+}
+
+.dual-range::-moz-range-thumb {
+  pointer-events: auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  cursor: grab;
+  border: 2px solid #0a1c3d;
+}
+
+.dual-range-start::-moz-range-thumb {
+  background: #9bd6ff;
+}
+
+.dual-range-end::-moz-range-thumb {
+  background: #ff9a6d;
 }
 
 .modal-fade-enter-active,
