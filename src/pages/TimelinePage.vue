@@ -40,6 +40,32 @@ const guidedIndex = ref(0)
 const autoPlaying = ref(false)
 let autoPlayTimer = null
 
+const categoryLabels = {
+  sciences: 'Sciences et technologies',
+  'sciences-technologies': 'Sciences et technologies',
+  medecine: 'Médecine et santé',
+  'medecine-sante': 'Médecine et santé',
+  environnement: 'Environnement et développement durable',
+  espace: 'Exploration spatiale',
+  'exploration-spatiale': 'Exploration spatiale',
+  societe: 'Société, culture et éducation',
+  'societe-culture-education': 'Société, culture et éducation',
+}
+
+const availableCategories = computed(() => {
+  const seen = []
+  const presentIds = new Set(allItems.value.map((item) => item.category))
+
+  for (const catId of presentIds) {
+    seen.push({
+      id: catId,
+      label: categoryLabels[catId] || categories.find((c) => c.id === catId)?.label || catId,
+    })
+  }
+
+  return seen.length > 0 ? seen : categories
+})
+
 const periodPresets = [
   { id: 'all', label: '2006–2046', start: 2006, end: 2046 },
   { id: '2006-2015', label: '2006–2015', start: 2006, end: 2015 },
@@ -49,7 +75,7 @@ const periodPresets = [
 ]
 
 function categoryLabel(catId) {
-  return categories.find((c) => c.id === catId)?.label || catId
+  return categoryLabels[catId] || categories.find((c) => c.id === catId)?.label || catId
 }
 
 function selectPeriod(preset) {
@@ -237,17 +263,19 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="museum-shell mx-auto max-w-6xl rounded-[24px] border border-[#3F73B5]/35 bg-[#0A1C3D] p-4 shadow-2xl sm:p-8">
+  <div class="museum-shell mx-auto max-w-6xl overflow-x-hidden rounded-[24px] border border-[#3F73B5]/35 bg-[#0A1C3D] p-3.5 shadow-2xl sm:p-8">
     <div class="space-y-6">
-      <!-- En-tête éditorial « Nuit de Musée » -->
+      <!-- En-tête éditorial « Nuit de Musée » avec anneau respirant -->
       <header
-        class="relative overflow-hidden rounded-[20px] border border-[#3F73B5]/45 bg-[#142B45] p-6 sm:p-8"
+        class="relative overflow-hidden rounded-[20px] border border-[#3F73B5]/45 bg-[#142B45] p-5 sm:p-8"
       >
-        <!-- Anneau lumineux signature (#FFE15A) inspiré de l'accueil Humanity 2046 -->
+        <!-- Anneau lumineux signature (#FFE15A) animé -->
         <div
-          class="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full border-2 border-[#FFE15A]/70 shadow-[0_0_32px_rgba(255,225,90,0.2)] sm:h-64 sm:w-64"
+          class="halo-ring pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full border-2 border-[#FFE15A]/70 sm:h-64 sm:w-64"
           aria-hidden="true"
-        />
+        >
+          <span class="halo-satellite absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FFE15A]" />
+        </div>
         <div
           class="pointer-events-none absolute right-10 top-10 h-32 w-32 rounded-full bg-[#2A6BBA]/25 blur-2xl"
           aria-hidden="true"
@@ -258,16 +286,15 @@ onBeforeUnmount(() => {
             <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#9BD6FF]">
               Musée virtuel du futur · Humanity 2046
             </p>
-            <h1 class="font-museum-title text-4xl leading-tight text-white sm:text-5xl">
+            <h1 class="font-museum-title text-3xl leading-tight text-white sm:text-5xl">
               Chronologie 2006 – 2046
             </h1>
-            <p class="max-w-2xl text-base leading-relaxed text-[#B6C8F2]">
+            <p class="max-w-2xl text-sm leading-relaxed text-[#B6C8F2] sm:text-base">
               Voyagez à travers quarante ans de réussites humaines, des avancées historiques aux
               projections imaginaires de demain.
             </p>
           </div>
 
-          <!-- Repères chiffrés mats -->
           <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2">
             <div class="rounded-[16px] border border-[#3F73B5]/40 bg-[#0A1C3D]/80 px-4 py-3">
               <p class="text-xs text-[#B6C8F2]">Œuvres visibles</p>
@@ -288,7 +315,6 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
-        <!-- Distinction obligatoire Fait / Projection dans le style exact de la maquette -->
         <div
           class="relative mt-6 flex flex-col gap-3 rounded-[16px] border border-[#3F73B5]/40 bg-[#0A1C3D]/80 p-4 sm:flex-row sm:items-center sm:justify-between"
           role="note"
@@ -300,7 +326,7 @@ onBeforeUnmount(() => {
               des faits historiques.
             </span>
           </div>
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <div class="flex shrink-0 flex-wrap items-center gap-2">
             <span class="rounded-full bg-[#9BD6FF] px-3 py-1 text-xs font-semibold text-[#0A1C3D]">
               2006 – 2026 · Faits historiques
             </span>
@@ -311,10 +337,10 @@ onBeforeUnmount(() => {
         </div>
       </header>
 
-      <!-- Panneau de recherche et filtres sobre -->
+      <!-- Recherche et filtres -->
       <section
         aria-label="Recherche et filtres de la chronologie"
-        class="space-y-5 rounded-[20px] border border-[#3F73B5]/45 bg-[#142B45] p-5 sm:p-6"
+        class="space-y-5 rounded-[20px] border border-[#3F73B5]/45 bg-[#142B45] p-4 sm:p-6"
       >
         <SearchBar v-model="searchQuery" :result-count="filteredItems.length" />
 
@@ -328,7 +354,7 @@ onBeforeUnmount(() => {
               <button
                 type="button"
                 :aria-pressed="selectedType === 'all'"
-                class="rounded-full border px-3.5 py-2 text-xs font-semibold transition focus:outline-none focus:ring-2 focus:ring-[#FFE15A]"
+                class="rounded-full border px-3.5 py-2 text-xs font-semibold transition hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[#FFE15A]"
                 :class="
                   selectedType === 'all'
                     ? 'border-[#FFE15A] bg-[#FFE15A] text-[#0A1C3D]'
@@ -341,7 +367,7 @@ onBeforeUnmount(() => {
               <button
                 type="button"
                 :aria-pressed="selectedType === 'historique'"
-                class="rounded-full border px-3.5 py-2 text-xs font-semibold transition focus:outline-none focus:ring-2 focus:ring-[#9BD6FF]"
+                class="rounded-full border px-3.5 py-2 text-xs font-semibold transition hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[#9BD6FF]"
                 :class="
                   selectedType === 'historique'
                     ? 'border-[#9BD6FF] bg-[#9BD6FF] text-[#0A1C3D]'
@@ -354,7 +380,7 @@ onBeforeUnmount(() => {
               <button
                 type="button"
                 :aria-pressed="selectedType === 'projection'"
-                class="rounded-full border border-dashed px-3.5 py-2 text-xs font-semibold transition focus:outline-none focus:ring-2 focus:ring-[#FF9A6D]"
+                class="rounded-full border border-dashed px-3.5 py-2 text-xs font-semibold transition hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[#FF9A6D]"
                 :class="
                   selectedType === 'projection'
                     ? 'border-[#FF9A6D] bg-[#FF9A6D] text-[#0A1C3D]'
@@ -381,7 +407,7 @@ onBeforeUnmount(() => {
               class="w-full rounded-full border border-[#3F73B5]/60 bg-[#0A1C3D] px-4 py-2 text-sm text-white focus:border-[#FFE15A] focus:outline-none focus:ring-2 focus:ring-[#FFE15A]/25"
             >
               <option value="all">Toutes les salles (5 thèmes)</option>
-              <option v-for="cat in categories" :key="cat.id" :value="cat.id">
+              <option v-for="cat in availableCategories" :key="cat.id" :value="cat.id">
                 {{ cat.label }}
               </option>
             </select>
@@ -474,7 +500,7 @@ onBeforeUnmount(() => {
               :key="preset.id"
               type="button"
               :aria-pressed="selectedPeriod === preset.id"
-              class="rounded-full border px-3.5 py-1.5 text-xs font-medium transition focus:outline-none focus:ring-2 focus:ring-[#FFE15A]"
+              class="rounded-full border px-3.5 py-1.5 text-xs font-medium transition hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[#FFE15A]"
               :class="
                 selectedPeriod === preset.id
                   ? 'border-[#FFE15A] bg-[#FFE15A] text-[#0A1C3D]'
@@ -497,7 +523,7 @@ onBeforeUnmount(() => {
                 type="range"
                 min="2006"
                 max="2046"
-                class="accent-[#9BD6FF]"
+                class="w-full accent-[#9BD6FF]"
               />
             </label>
             <label class="flex flex-col gap-1.5 text-xs text-[#B6C8F2]">
@@ -510,13 +536,13 @@ onBeforeUnmount(() => {
                 type="range"
                 min="2006"
                 max="2046"
-                class="accent-[#FF9A6D]"
+                class="w-full accent-[#FF9A6D]"
               />
             </label>
           </div>
         </div>
 
-        <!-- Visite chronologique guidée (bouton jaune Halo #FFE15A) -->
+        <!-- Visite chronologique guidée -->
         <div
           class="space-y-3 rounded-[16px] border border-[#3F73B5]/45 bg-[#17407A]/65 p-4"
         >
@@ -540,7 +566,7 @@ onBeforeUnmount(() => {
                 v-if="!guidedActive"
                 type="button"
                 :disabled="filteredItems.length === 0"
-                class="inline-flex items-center gap-1.5 rounded-full bg-[#FFE15A] px-5 py-2 text-xs font-semibold text-[#0A1C3D] transition hover:bg-[#f7d43b] disabled:opacity-40"
+                class="inline-flex items-center gap-1.5 rounded-full bg-[#FFE15A] px-5 py-2 text-xs font-semibold text-[#0A1C3D] transition hover:-translate-y-0.5 hover:bg-[#f7d43b] disabled:opacity-40"
                 @click="startGuidedTour"
               >
                 <Play class="h-3.5 w-3.5" aria-hidden="true" />
@@ -601,7 +627,7 @@ onBeforeUnmount(() => {
             aria-valuemax="100"
           >
             <div
-              class="h-full rounded-full bg-[#FFE15A] transition-all duration-300"
+              class="h-full rounded-full bg-[#FFE15A] transition-all duration-500 ease-out"
               :style="{ width: `${guidedProgress}%` }"
             />
           </div>
@@ -622,104 +648,106 @@ onBeforeUnmount(() => {
       />
     </div>
 
-    <!-- Modale d'aperçu rapide -->
-    <div
-      v-if="previewItem"
-      class="fixed inset-0 z-50 flex items-center justify-center bg-[#060E1F]/80 p-4 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
-      :aria-labelledby="`preview-title-${previewItem.id}`"
-      @click.self="previewItem = null"
-    >
+    <!-- Modale d'aperçu rapide avec transition douce -->
+    <Transition name="modal-fade">
       <div
-        class="relative w-full max-w-xl overflow-hidden rounded-[20px] border border-[#3F73B5]/60 bg-[#142B45] shadow-2xl"
+        v-if="previewItem"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-[#060E1F]/80 p-4 backdrop-blur-sm"
+        role="dialog"
+        aria-modal="true"
+        :aria-labelledby="`preview-title-${previewItem.id}`"
+        @click.self="previewItem = null"
       >
-        <div class="relative h-48 w-full bg-[#0B132B]">
-          <img
-            v-if="previewItem.image && !previewImageFailed[previewItem.id]"
-            :src="imageSrc(previewItem.image)"
-            :alt="previewItem.title"
-            class="h-full w-full object-cover"
-            @error="previewImageFailed[previewItem.id] = true"
-          />
-          <div
-            v-else
-            class="relative flex h-full w-full items-end overflow-hidden bg-[#0B132B] p-6"
-          >
-            <div
-              class="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full border-2 border-[#FFE15A]/55"
-              aria-hidden="true"
+        <div
+          class="modal-card relative w-full max-w-xl overflow-hidden rounded-[20px] border border-[#3F73B5]/60 bg-[#142B45] shadow-2xl"
+        >
+          <div class="relative h-48 w-full bg-[#0B132B]">
+            <img
+              v-if="previewItem.image && !previewImageFailed[previewItem.id]"
+              :src="imageSrc(previewItem.image)"
+              :alt="previewItem.title"
+              class="h-full w-full object-cover"
+              @error="previewImageFailed[previewItem.id] = true"
             />
-            <span class="font-museum-title text-5xl text-white/20">{{ previewItem.year }}</span>
-          </div>
-
-          <button
-            type="button"
-            aria-label="Fermer l'aperçu"
-            class="absolute right-3 top-3 rounded-full border border-white/25 bg-[#0A1C3D]/85 p-2 text-white transition hover:border-[#FFE15A]"
-            @click="previewItem = null"
-          >
-            <X class="h-4 w-4" />
-          </button>
-        </div>
-
-        <div class="space-y-4 p-6">
-          <div class="flex flex-wrap items-center gap-2">
-            <span
-              class="rounded-full px-3 py-1 text-xs font-semibold"
-              :class="
-                previewItem.type === 'projection'
-                  ? 'border border-dashed border-[#FF9A6D] bg-[#0A1C3D] text-[#FF9A6D]'
-                  : 'bg-[#9BD6FF] text-[#0A1C3D]'
-              "
+            <div
+              v-else
+              class="relative flex h-full w-full items-end overflow-hidden bg-[#0B132B] p-6"
             >
-              {{ previewItem.year }} ·
-              {{ previewItem.type === 'projection' ? 'Projection imaginaire' : 'Fait historique' }}
-            </span>
-            <span class="rounded-full border border-[#3F73B5]/50 bg-[#0A1C3D]/70 px-3 py-1 text-xs text-[#B6C8F2]">
-              {{ categoryLabel(previewItem.category) }}
-            </span>
-          </div>
+              <div
+                class="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full border-2 border-[#FFE15A]/55"
+                aria-hidden="true"
+              />
+              <span class="font-museum-title text-5xl text-white/20">{{ previewItem.year }}</span>
+            </div>
 
-          <h2 :id="`preview-title-${previewItem.id}`" class="font-museum-title text-2xl text-white">
-            {{ previewItem.title }}
-          </h2>
-
-          <p class="text-sm leading-relaxed text-[#F4F7FA]/90">
-            {{ previewItem.description }}
-          </p>
-
-          <div class="rounded-[16px] border border-[#3F73B5]/40 bg-[#0A1C3D]/80 p-4 text-sm text-[#B6C8F2]">
-            <p class="mb-1 text-xs font-semibold uppercase tracking-wider text-[#FFE15A]">
-              Impact sur l'Humanité
-            </p>
-            <p class="text-[#F4F7FA]">{{ previewItem.impact }}</p>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
             <button
               type="button"
-              class="inline-flex items-center gap-2 rounded-full border border-[#3F73B5]/70 px-4 py-2 text-sm font-medium text-white hover:border-[#FFE15A]"
-              @click="toggleFavorite(previewItem.id)"
-            >
-              <Bookmark
-                class="h-4 w-4"
-                :class="isFavorite(previewItem.id) ? 'fill-current text-[#FFE15A]' : 'text-[#B6C8F2]'"
-              />
-              {{ isFavorite(previewItem.id) ? 'Dans vos favoris' : 'Ajouter aux favoris' }}
-            </button>
-
-            <RouterLink
-              :to="`/realisation/${previewItem.id}`"
-              class="inline-flex items-center gap-2 rounded-full bg-[#FFE15A] px-5 py-2 text-sm font-semibold text-[#0A1C3D] hover:bg-[#f7d43b]"
+              aria-label="Fermer l'aperçu"
+              class="absolute right-3 top-3 rounded-full border border-white/25 bg-[#0A1C3D]/85 p-2 text-white transition hover:border-[#FFE15A]"
               @click="previewItem = null"
             >
-              Ouvrir la fiche complète
-            </RouterLink>
+              <X class="h-4 w-4" />
+            </button>
+          </div>
+
+          <div class="space-y-4 p-5 sm:p-6">
+            <div class="flex flex-wrap items-center gap-2">
+              <span
+                class="rounded-full px-3 py-1 text-xs font-semibold"
+                :class="
+                  previewItem.type === 'projection'
+                    ? 'border border-dashed border-[#FF9A6D] bg-[#0A1C3D] text-[#FF9A6D]'
+                    : 'bg-[#9BD6FF] text-[#0A1C3D]'
+                "
+              >
+                {{ previewItem.year }} ·
+                {{ previewItem.type === 'projection' ? 'Projection imaginaire' : 'Fait historique' }}
+              </span>
+              <span class="rounded-full border border-[#3F73B5]/50 bg-[#0A1C3D]/70 px-3 py-1 text-xs text-[#B6C8F2]">
+                {{ categoryLabel(previewItem.category) }}
+              </span>
+            </div>
+
+            <h2 :id="`preview-title-${previewItem.id}`" class="font-museum-title text-2xl text-white">
+              {{ previewItem.title }}
+            </h2>
+
+            <p class="text-sm leading-relaxed text-[#F4F7FA]/90">
+              {{ previewItem.description }}
+            </p>
+
+            <div class="rounded-[16px] border border-[#3F73B5]/40 bg-[#0A1C3D]/80 p-4 text-sm text-[#B6C8F2]">
+              <p class="mb-1 text-xs font-semibold uppercase tracking-wider text-[#FFE15A]">
+                Impact sur l'Humanité
+              </p>
+              <p class="text-[#F4F7FA]">{{ previewItem.impact }}</p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <button
+                type="button"
+                class="inline-flex items-center gap-2 rounded-full border border-[#3F73B5]/70 px-4 py-2 text-sm font-medium text-white hover:border-[#FFE15A]"
+                @click="toggleFavorite(previewItem.id)"
+              >
+                <Bookmark
+                  class="h-4 w-4"
+                  :class="isFavorite(previewItem.id) ? 'fill-current text-[#FFE15A]' : 'text-[#B6C8F2]'"
+                />
+                {{ isFavorite(previewItem.id) ? 'Dans vos favoris' : 'Ajouter aux favoris' }}
+              </button>
+
+              <RouterLink
+                :to="`/realisation/${previewItem.id}`"
+                class="inline-flex items-center gap-2 rounded-full bg-[#FFE15A] px-5 py-2 text-sm font-semibold text-[#0A1C3D] hover:bg-[#f7d43b]"
+                @click="previewItem = null"
+              >
+                Ouvrir la fiche complète
+              </RouterLink>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </Transition>
   </div>
 </template>
 
@@ -733,5 +761,47 @@ onBeforeUnmount(() => {
 .font-museum-title {
   font-family: 'Abril Fatface', Georgia, 'Times New Roman', serif;
   font-weight: 400;
+}
+
+@keyframes haloBreathe {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    box-shadow: 0 0 24px rgba(255, 225, 90, 0.16);
+  }
+  50% {
+    transform: scale(1.03) rotate(180deg);
+    box-shadow: 0 0 38px rgba(255, 225, 90, 0.32);
+  }
+}
+
+.halo-ring {
+  animation: haloBreathe 18s linear infinite;
+}
+
+.modal-fade-enter-active,
+.modal-fade-leave-active {
+  transition: opacity 0.24s ease;
+}
+
+.modal-fade-enter-active .modal-card,
+.modal-fade-leave-active .modal-card {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-fade-enter-from,
+.modal-fade-leave-to {
+  opacity: 0;
+}
+
+.modal-fade-enter-from .modal-card,
+.modal-fade-leave-to .modal-card {
+  transform: translateY(12px) scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .halo-ring {
+    animation: none !important;
+  }
 }
 </style>

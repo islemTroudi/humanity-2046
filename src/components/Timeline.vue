@@ -1,5 +1,6 @@
 <script setup>
-import { computed, reactive } from 'vue'
+import { computed, reactive, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
+import { useRouter } from 'vue-router'
 import {
   ArrowRight,
   Atom,
@@ -45,8 +46,11 @@ const props = defineProps({
 
 const emit = defineEmits(['reset-filters', 'preview', 'focus-item'])
 
+const router = useRouter()
 const { isFavorite, toggleFavorite } = useFavorites()
 const failedImages = reactive({})
+const revealedIds = reactive({})
+let revealObserver = null
 
 const eras = [
   { id: 'era-2006', label: '2006–2015', min: 2006, max: 2015, isFuture: false },
@@ -55,12 +59,16 @@ const eras = [
   { id: 'era-2037', label: '2037–2046', min: 2037, max: 2046, isFuture: true },
 ]
 
-const categoryIcons = {
-  sciences: Atom,
-  medecine: HeartPulse,
-  environnement: Leaf,
-  espace: Rocket,
-  societe: Users,
+const categoryConfig = {
+  sciences: { label: 'Sciences et technologies', icon: Atom },
+  'sciences-technologies': { label: 'Sciences et technologies', icon: Atom },
+  medecine: { label: 'Médecine et santé', icon: HeartPulse },
+  'medecine-sante': { label: 'Médecine et santé', icon: HeartPulse },
+  environnement: { label: 'Environnement et développement durable', icon: Leaf },
+  espace: { label: 'Exploration spatiale', icon: Rocket },
+  'exploration-spatiale': { label: 'Exploration spatiale', icon: Rocket },
+  societe: { label: 'Société, culture et éducation', icon: Users },
+  'societe-culture-education': { label: 'Société, culture et éducation', icon: Users },
 }
 
 const eraCounts = computed(() =>
@@ -89,11 +97,15 @@ function yearPosition(year) {
 }
 
 function categoryLabel(catId) {
-  return categories.find((c) => c.id === catId)?.label || catId
+  return (
+    categoryConfig[catId]?.label ||
+    categories.find((c) => c.id === catId)?.label ||
+    catId
+  )
 }
 
 function categoryIcon(catId) {
-  return categoryIcons[catId] || Atom
+  return categoryConfig[catId]?.icon || Atom
 }
 
 function imageSrc(imagePath) {
@@ -116,17 +128,72 @@ function jumpToItem(id) {
   el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
 }
 
+function openAchievement(id) {
+  router.push(`/realisation/${id}`)
+}
+
 function isProjection(item) {
   return item.type === 'projection'
 }
+
+function observeMilestones() {
+  if (typeof IntersectionObserver === 'undefined') {
+    props.items.forEach((item) => {
+      revealedIds[item.id] = true
+    })
+    return
+  }
+
+  if (revealObserver) {
+    revealObserver.disconnect()
+  }
+
+  revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('data-milestone-id')
+          if (id) revealedIds[id] = true
+          revealObserver?.unobserve(entry.target)
+        }
+      })
+    },
+    { threshold: 0.08, rootMargin: '40px 0px' }
+  )
+
+  nextTick(() => {
+    document.querySelectorAll('[data-milestone-id]').forEach((el) => {
+      const id = el.getAttribute('data-milestone-id')
+      if (id && !revealedIds[id]) {
+        revealObserver?.observe(el)
+      }
+    })
+  })
+}
+
+watch(
+  () => [props.items, props.viewMode],
+  () => {
+    observeMilestones()
+  },
+  { deep: false }
+)
+
+onMounted(() => {
+  observeMilestones()
+})
+
+onBeforeUnmount(() => {
+  revealObserver?.disconnect()
+})
 </script>
 
 <template>
   <section aria-label="Frise chronologique des réussites de 2006 à 2046" class="space-y-6">
-    <!-- Repère horizontal 2006–2046 sobre et mat -->
+    <!-- Ligne du temps interactive 2006–2046 -->
     <div
       v-if="items.length > 0"
-      class="space-y-4 rounded-[20px] border border-[#3F73B5]/45 bg-[#142B45] p-5"
+      class="space-y-4 rounded-[20px] border border-[#3F73B5]/45 bg-[#142B45] p-4 sm:p-5"
     >
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#B6C8F2]">
@@ -134,13 +201,13 @@ function isProjection(item) {
           <span>Ligne du temps 2006 — 2046</span>
         </div>
 
-        <div class="flex flex-wrap gap-2">
+        <div class="flex flex-wrap gap-1.5 sm:gap-2">
           <button
             v-for="era in eraCounts"
             :key="era.id"
             type="button"
             :disabled="era.count === 0"
-            class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition focus:outline-none focus:ring-2 focus:ring-[#FFE15A] disabled:cursor-not-allowed disabled:opacity-35"
+            class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[#FFE15A] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:translate-y-0 sm:px-3"
             :class="
               era.isFuture
                 ? 'border-dashed border-[#FF9A6D]/80 bg-[#0A1C3D]/60 text-[#FF9A6D] hover:bg-[#0A1C3D]'
@@ -154,16 +221,16 @@ function isProjection(item) {
         </div>
       </div>
 
-      <!-- Rail horizontal -->
-      <div class="relative px-2 pb-4 pt-3">
+      <!-- Rail horizontal interactif -->
+      <div class="relative px-2 pb-3 pt-3">
         <div class="relative h-2 w-full rounded-full bg-[#0A1C3D] ring-1 ring-[#3F73B5]/40">
           <div
-            class="absolute inset-y-0 rounded-full bg-[#2A6BBA]/75 transition-all duration-300"
+            class="absolute inset-y-0 rounded-full bg-[#2A6BBA]/80 transition-all duration-500 ease-out"
             :style="windowRangeStyle"
           />
 
           <div
-            class="absolute -top-1.5 bottom-0 z-10 w-0.5 bg-[#FFE15A]/75"
+            class="absolute -top-1.5 bottom-0 z-10 w-0.5 bg-[#FFE15A]/80"
             style="left: 50%"
             title="2026 : Passage vers les projections imaginaires"
           />
@@ -174,19 +241,19 @@ function isProjection(item) {
             type="button"
             :title="`${item.year} · ${item.title}`"
             :aria-label="`Aller à ${item.year} : ${item.title}`"
-            class="group absolute top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rounded-full p-1 transition hover:scale-125 focus:outline-none focus:ring-2 focus:ring-[#FFE15A]"
+            class="group absolute top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rounded-full p-1 transition duration-200 hover:scale-125 focus:outline-none focus:ring-2 focus:ring-[#FFE15A]"
             :style="{ left: yearPosition(item.year) }"
             @click="jumpToItem(item.id)"
           >
             <span
-              class="block h-3.5 w-3.5 rounded-full border-2 border-[#0A1C3D] transition"
+              class="block h-3 w-3 rounded-full border-2 border-[#0A1C3D] transition sm:h-3.5 sm:w-3.5"
               :class="[
                 isProjection(item) ? 'bg-[#FF9A6D]' : 'bg-[#9BD6FF]',
                 activeId === item.id ? 'scale-125 ring-2 ring-[#FFE15A]' : '',
               ]"
             />
             <span
-              class="pointer-events-none absolute -top-9 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-lg border border-[#3F73B5]/60 bg-[#0A1C3D] px-2.5 py-1 text-[11px] font-medium text-white shadow-md group-hover:block"
+              class="pointer-events-none absolute -top-9 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-lg border border-[#3F73B5]/60 bg-[#0A1C3D] px-2.5 py-1 text-[11px] font-medium text-white shadow-md md:group-hover:block"
             >
               {{ item.year }} · {{ item.title }}
             </span>
@@ -194,11 +261,11 @@ function isProjection(item) {
         </div>
 
         <div class="mt-2.5 flex items-center justify-between text-[11px] font-medium text-[#B6C8F2]">
-          <span class="text-[#9BD6FF]">2006 · Faits historiques</span>
+          <span class="text-[#9BD6FF]">2006</span>
           <span class="rounded-full border border-[#FFE15A]/50 bg-[#0A1C3D] px-2.5 py-0.5 text-[10px] text-[#FFE15A]">
             2026 · Présent
           </span>
-          <span class="text-[#FF9A6D]">2046 · Projections imaginaires</span>
+          <span class="text-[#FF9A6D]">2046</span>
         </div>
       </div>
     </div>
@@ -206,7 +273,7 @@ function isProjection(item) {
     <!-- État vide -->
     <div
       v-if="items.length === 0"
-      class="rounded-[20px] border border-[#3F73B5]/45 bg-[#142B45] p-12 text-center"
+      class="rounded-[20px] border border-[#3F73B5]/45 bg-[#142B45] p-10 text-center sm:p-12"
       role="status"
     >
       <Calendar class="mx-auto mb-3 h-10 w-10 text-[#9BD6FF]/70" aria-hidden="true" />
@@ -225,18 +292,31 @@ function isProjection(item) {
     </div>
 
     <!-- MODE GRILLE -->
-    <div v-else-if="viewMode === 'grid'" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <TransitionGroup
+      v-else-if="viewMode === 'grid'"
+      name="museum-card"
+      tag="div"
+      class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+    >
       <article
-        v-for="item in items"
+        v-for="(item, idx) in items"
         :id="`milestone-${item.id}`"
         :key="`grid-${item.id}`"
-        class="group relative flex flex-col overflow-hidden rounded-[20px] border transition duration-200"
+        :data-milestone-id="item.id"
+        role="link"
+        tabindex="0"
+        :aria-label="`Ouvrir la fiche de ${item.title} (${item.year})`"
+        class="museum-reveal group relative flex cursor-pointer flex-col overflow-hidden rounded-[20px] border transition duration-300 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-[#FFE15A]"
         :class="[
           isProjection(item)
             ? 'border-dashed border-[#FF9A6D]/70 bg-[#142B45] hover:border-[#FF9A6D]'
             : 'border-[#3F73B5]/50 bg-[#17407A] hover:border-[#9BD6FF]',
           activeId === item.id ? 'ring-2 ring-[#FFE15A]' : '',
+          revealedIds[item.id] ? 'is-visible' : '',
         ]"
+        :style="{ transitionDelay: `${Math.min(idx % 6, 5) * 45}ms` }"
+        @click="openAchievement(item.id)"
+        @keydown.enter.self="openAchievement(item.id)"
       >
         <div class="relative h-44 w-full overflow-hidden bg-[#0A1C3D]">
           <img
@@ -244,16 +324,15 @@ function isProjection(item) {
             :src="imageSrc(item.image)"
             :alt="item.title"
             loading="lazy"
-            class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            class="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
             @error="failedImages[item.id] = true"
           />
           <div
             v-else
             class="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#0B132B] p-5"
           >
-            <!-- Anneau lumineux signature de Rania -->
             <div
-              class="pointer-events-none absolute -right-8 -top-8 h-36 w-36 rounded-full border-2 border-[#FFE15A]/40"
+              class="pointer-events-none absolute -right-8 -top-8 h-36 w-36 rounded-full border-2 border-[#FFE15A]/40 transition duration-500 group-hover:scale-110"
               aria-hidden="true"
             />
             <div class="flex items-center justify-between pt-6">
@@ -289,7 +368,7 @@ function isProjection(item) {
                   ? 'border-[#FFE15A] bg-[#FFE15A] text-[#0A1C3D]'
                   : 'border-white/25 bg-[#0A1C3D]/75 text-white hover:border-[#FFE15A]'
               "
-              @click="toggleFavorite(item.id)"
+              @click.stop="toggleFavorite(item.id)"
             >
               <Bookmark class="h-4 w-4" :class="isFavorite(item.id) ? 'fill-current' : ''" aria-hidden="true" />
             </button>
@@ -302,8 +381,10 @@ function isProjection(item) {
               <component :is="categoryIcon(item.category)" class="h-3.5 w-3.5" aria-hidden="true" />
               {{ categoryLabel(item.category) }}
             </span>
-            <h3 class="font-museum-title text-xl leading-snug text-white">{{ item.title }}</h3>
-            <p class="text-sm leading-relaxed text-[#B6C8F2]">{{ item.description }}</p>
+            <h3 class="font-museum-title text-xl leading-snug text-white transition group-hover:text-[#FFE15A]">
+              {{ item.title }}
+            </h3>
+            <p class="line-clamp-3 text-sm leading-relaxed text-[#B6C8F2]">{{ item.description }}</p>
             <div class="rounded-2xl border border-[#3F73B5]/35 bg-[#0A1C3D]/70 px-3.5 py-2.5 text-xs text-[#F4F7FA]">
               <span class="font-semibold text-[#FFE15A]">Impact : </span>
               {{ item.impact }}
@@ -314,7 +395,7 @@ function isProjection(item) {
             <button
               type="button"
               class="inline-flex items-center gap-1.5 rounded-full border border-[#3F73B5]/70 px-3.5 py-1.5 text-xs font-medium text-white transition hover:border-white"
-              @click="emit('preview', item)"
+              @click.stop="emit('preview', item)"
             >
               <Eye class="h-3.5 w-3.5" aria-hidden="true" />
               Aperçu
@@ -323,31 +404,40 @@ function isProjection(item) {
             <RouterLink
               :to="`/realisation/${item.id}`"
               class="inline-flex items-center gap-1.5 rounded-full bg-[#FFE15A] px-4 py-1.5 text-xs font-semibold text-[#0A1C3D] transition hover:bg-[#f7d43b]"
+              @click.stop
             >
               Voir la fiche
-              <ArrowRight class="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowRight class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </RouterLink>
           </div>
         </div>
       </article>
-    </div>
+    </TransitionGroup>
 
     <!-- MODE FRISE CHRONOLOGIQUE -->
-    <div v-else class="relative pl-7 md:pl-0">
+    <div v-else class="relative pl-6 sm:pl-7 md:pl-0">
       <div
-        class="pointer-events-none absolute bottom-0 left-3 top-0 w-0.5 bg-[#3F73B5]/60 md:left-1/2 md:-translate-x-1/2"
+        class="pointer-events-none absolute bottom-0 left-2.5 top-0 w-0.5 bg-[#3F73B5]/65 md:left-1/2 md:-translate-x-1/2"
         aria-hidden="true"
       />
 
-      <ol class="space-y-9">
-        <template v-for="(item, index) in items" :key="item.id">
+      <TransitionGroup name="museum-card" tag="ol" class="space-y-8 sm:space-y-9">
+        <li
+          v-for="(item, index) in items"
+          :id="`milestone-${item.id}`"
+          :key="item.id"
+          :data-milestone-id="item.id"
+          class="museum-reveal space-y-8"
+          :class="revealedIds[item.id] ? 'is-visible' : ''"
+          :style="{ transitionDelay: `${Math.min(index % 5, 4) * 55}ms` }"
+        >
           <!-- Séparateur historique / projection -->
-          <li
+          <div
             v-if="showFrontierBefore(index)"
             class="relative z-10 flex items-center justify-center py-2"
           >
             <div
-              class="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-dashed border-[#FF9A6D] bg-[#0A1C3D] px-5 py-2 text-xs font-semibold text-[#FF9A6D]"
+              class="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-dashed border-[#FF9A6D] bg-[#0A1C3D] px-4 py-2 text-center text-xs font-semibold text-[#FF9A6D] sm:px-5"
             >
               <span v-if="sortOrder === 'asc'">
                 2026 → Entrée dans les projections imaginaires (2027–2046)
@@ -356,24 +446,24 @@ function isProjection(item) {
                 2027 ← Retour aux faits historiques (2026–2006)
               </span>
             </div>
-          </li>
+          </div>
 
-          <li
-            :id="`milestone-${item.id}`"
-            class="relative md:grid md:grid-cols-2 md:gap-12"
-          >
-            <!-- Repère sur la ligne -->
+          <div class="relative md:grid md:grid-cols-2 md:gap-12">
+            <!-- Repère animé sur la ligne -->
             <div
-              class="absolute -left-[25px] top-7 z-10 flex h-5 w-5 items-center justify-center rounded-full border-2 bg-[#0A1C3D] transition md:left-1/2 md:-translate-x-1/2"
+              class="absolute -left-[22px] top-7 z-10 flex h-5 w-5 items-center justify-center rounded-full border-2 bg-[#0A1C3D] transition duration-300 sm:-left-[25px] md:left-1/2 md:-translate-x-1/2"
               :class="[
                 isProjection(item) ? 'border-[#FF9A6D]' : 'border-[#9BD6FF]',
-                activeId === item.id ? 'scale-125 ring-4 ring-[#FFE15A]/50' : '',
+                activeId === item.id ? 'scale-125 ring-4 ring-[#FFE15A]/55' : '',
               ]"
               aria-hidden="true"
             >
               <span
-                class="h-2 w-2 rounded-full"
-                :class="isProjection(item) ? 'bg-[#FF9A6D]' : 'bg-[#9BD6FF]'"
+                class="h-2 w-2 rounded-full transition-transform duration-300"
+                :class="[
+                  isProjection(item) ? 'bg-[#FF9A6D]' : 'bg-[#9BD6FF]',
+                  activeId === item.id ? 'animate-ping' : '',
+                ]"
               />
             </div>
 
@@ -388,7 +478,7 @@ function isProjection(item) {
             >
               <div class="inline-flex flex-col md:pt-3">
                 <span
-                  class="font-museum-title text-4xl tracking-tight md:text-5xl"
+                  class="font-museum-title text-3xl tracking-tight transition duration-300 sm:text-4xl md:text-5xl"
                   :class="isProjection(item) ? 'text-[#FF9A6D]' : 'text-[#9BD6FF]'"
                 >
                   {{ item.year }}
@@ -399,9 +489,12 @@ function isProjection(item) {
               </div>
             </div>
 
-            <!-- Carte d'exposition -->
+            <!-- Carte cliquable vers /realisation/ID -->
             <article
-              class="group relative overflow-hidden rounded-[20px] border transition duration-200"
+              role="link"
+              tabindex="0"
+              :aria-label="`Ouvrir la fiche de ${item.title} (${item.year})`"
+              class="group relative cursor-pointer overflow-hidden rounded-[20px] border transition duration-300 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-[#FFE15A]"
               :class="[
                 index % 2 === 0 ? 'md:ml-4' : 'md:order-1 md:mr-4',
                 isProjection(item)
@@ -409,6 +502,8 @@ function isProjection(item) {
                   : 'border-[#3F73B5]/55 bg-[#17407A] hover:border-[#9BD6FF]',
                 activeId === item.id ? 'ring-2 ring-[#FFE15A]' : '',
               ]"
+              @click="openAchievement(item.id)"
+              @keydown.enter.self="openAchievement(item.id)"
             >
               <div class="relative h-44 w-full overflow-hidden bg-[#0B132B]">
                 <img
@@ -416,16 +511,15 @@ function isProjection(item) {
                   :src="imageSrc(item.image)"
                   :alt="item.title"
                   loading="lazy"
-                  class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  class="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
                   @error="failedImages[item.id] = true"
                 />
                 <div
                   v-else
                   class="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#0B132B] p-5"
                 >
-                  <!-- Anneau lumineux signature -->
                   <div
-                    class="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full border-2 border-[#FFE15A]/45"
+                    class="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full border-2 border-[#FFE15A]/45 transition duration-500 group-hover:scale-110"
                     aria-hidden="true"
                   />
                   <div class="flex items-center justify-between pt-6">
@@ -471,7 +565,7 @@ function isProjection(item) {
                         ? 'border-[#FFE15A] bg-[#FFE15A] text-[#0A1C3D]'
                         : 'border-white/25 bg-[#0A1C3D]/75 text-white hover:border-[#FFE15A]'
                     "
-                    @click="toggleFavorite(item.id)"
+                    @click.stop="toggleFavorite(item.id)"
                   >
                     <Bookmark
                       class="h-4 w-4"
@@ -497,7 +591,7 @@ function isProjection(item) {
                   </span>
                 </div>
 
-                <h3 class="font-museum-title text-2xl leading-snug text-white">
+                <h3 class="font-museum-title text-xl leading-snug text-white transition group-hover:text-[#FFE15A] sm:text-2xl">
                   {{ item.title }}
                 </h3>
 
@@ -514,7 +608,7 @@ function isProjection(item) {
                   <button
                     type="button"
                     class="inline-flex items-center gap-1.5 rounded-full border border-[#3F73B5]/70 px-4 py-2 text-xs font-medium text-white transition hover:border-white focus:outline-none focus:ring-2 focus:ring-[#FFE15A]"
-                    @click="emit('preview', item)"
+                    @click.stop="emit('preview', item)"
                   >
                     <Eye class="h-3.5 w-3.5" aria-hidden="true" />
                     Aperçu rapide
@@ -523,16 +617,60 @@ function isProjection(item) {
                   <RouterLink
                     :to="`/realisation/${item.id}`"
                     class="inline-flex items-center gap-1.5 rounded-full bg-[#FFE15A] px-4 py-2 text-xs font-semibold text-[#0A1C3D] transition hover:bg-[#f7d43b] focus:outline-none focus:ring-2 focus:ring-white"
+                    @click.stop
                   >
                     Voir la fiche
-                    <ArrowRight class="h-3.5 w-3.5" aria-hidden="true" />
+                    <ArrowRight class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                   </RouterLink>
                 </div>
               </div>
             </article>
-          </li>
-        </template>
-      </ol>
+          </div>
+        </li>
+      </TransitionGroup>
     </div>
   </section>
 </template>
+
+<style scoped>
+.museum-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.museum-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.museum-card-enter-active,
+.museum-card-leave-active {
+  transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.museum-card-enter-from,
+.museum-card-leave-to {
+  opacity: 0;
+  transform: translateY(14px) scale(0.98);
+}
+
+.museum-card-move {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .museum-reveal,
+  .museum-card-enter-active,
+  .museum-card-leave-active,
+  .museum-card-move {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+</style>
