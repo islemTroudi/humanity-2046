@@ -20,7 +20,7 @@ function closeMenu() {
 <template>
   <header class="navbar">
     <a href="#accueil" class="brand" @click="closeMenu">
-      <span class="brand-icon">🏛</span>
+      <img class="brand-logo" src="/logo-musee-orbite.png" alt="" />
       <span>
         <strong>HUMANITY <em>2046</em></strong>
         <small>Le Musée du Futur</small>
@@ -77,14 +77,11 @@ function closeMenu() {
   margin-right: auto;
 }
 
-.brand-icon {
-  width: 52px;
-  height: 52px;
-  display: grid;
-  place-items: center;
-  border: 2px solid var(--halo);
-  border-radius: 50%;
-  font-size: 28px;
+.brand-logo {
+  width: 72px;
+  height: 48px;
+  object-fit: contain;
+  mix-blend-mode: screen;
 }
 
 .brand strong {

@@ -3,7 +3,7 @@
   <footer class="footer">
     <div class="footer-content section-container">
       <a href="#accueil" class="footer-brand">
-        <span>🏛</span>
+        <img src="/logo-musee-orbite.png" alt="" />
         <strong>HUMANITY 2046</strong>
         <small>Le Musée du Futur</small>
       </a>
@@ -38,9 +38,11 @@
   gap: 10px;
 }
 
-.footer-brand span {
-  font-size: 27px;
-  color: var(--halo);
+.footer-brand img {
+  width: 54px;
+  height: 36px;
+  object-fit: contain;
+  mix-blend-mode: screen;
 }
 
 .footer-brand strong {
