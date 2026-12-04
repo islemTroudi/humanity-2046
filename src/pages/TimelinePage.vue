@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount, reactive } from 'vue'
+import { useRoute } from 'vue-router'
 import {
   ArrowRight,
   ArrowUpDown,
@@ -21,12 +22,20 @@ import { useFavorites } from '../composables/useFavorites'
 import SearchBar from '../components/SearchBar.vue'
 import Timeline from '../components/Timeline.vue'
 
+const route = useRoute()
 const allItems = computed(() => getAll())
 const { isFavorite, toggleFavorite, favoritesCount } = useFavorites()
 
 const searchQuery = ref('')
 const selectedType = ref('all')
-const selectedCategory = ref('all')
+const selectedCategory = ref(String(route.query.category || 'all'))
+
+watch(
+  () => route.query.category,
+  (val) => {
+    selectedCategory.value = val ? String(val) : 'all'
+  }
+)
 const selectedPeriod = ref('all')
 const startYear = ref(2006)
 const endYear = ref(2046)
