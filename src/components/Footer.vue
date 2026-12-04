@@ -42,7 +42,6 @@
   width: 54px;
   height: 36px;
   object-fit: contain;
-  mix-blend-mode: screen;
 }
 
 .footer-brand strong {

@@ -81,7 +81,6 @@ function closeMenu() {
   width: 72px;
   height: 48px;
   object-fit: contain;
-  mix-blend-mode: screen;
 }
 
 .brand strong {
