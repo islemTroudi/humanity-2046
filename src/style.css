@@ -1,1 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Outfit:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
+
+:root {
+  --night: #0A1C3D;
+  --marble: #17407A;
+  --halo: #FFE15A;
+  --light: #2A6EBA;
+  --historical: #9BD6FF;
+  --future: #FF9A4D;
+  --white: #FFFFFF;
+  --secondary: #D6E3F7;
+  --border: #3F73B5;
+
+  --font-title: 'Abril Fatface', serif;
+  --font-text: 'Outfit', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--white);
+  font-family: var(--font-text);
+}
+
+button, a {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+.home-page {
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+  background: url('./assets/hero-philosophe.png') center center / cover fixed no-repeat;
+}
+
+.home-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(10, 28, 61, .48);
+  pointer-events: none;
+}
+
+.section-container {
+  width: min(92%, 1450px);
+  margin: auto;
+}
+
+.section-title {
+  font-family: var(--font-title);
+  font-size: clamp(25px, 3vw, 38px);
+  margin: 0 0 28px;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 95px;
+  height: 4px;
+  margin-top: 12px;
+  background: var(--halo);
+  box-shadow: 0 0 15px var(--halo);
+}
+
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 40px;
+  background: var(--halo);
+  color: var(--night);
+  font-size: 16px;
+  font-weight: 800;
+  transition: .3s ease;
+}
+
+.primary-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 25px #FFE15A80;
+}
+
+.secondary-btn {
+  display: inline-flex;
+  justify-content: center;
+  padding: 14px 28px;
+  border: 1px solid var(--white);
+  border-radius: 40px;
+  background: transparent;
+  color: var(--white);
+  font-weight: 700;
+  transition: .3s;
+}
+
+.secondary-btn:hover {
+  background: var(--marble);
+  border-color: var(--halo);
+}
+
+@media (max-width: 600px) {
+  .section-container {
+    width: 90%;
+  }
+
+  .primary-btn,
+  .secondary-btn {
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+}

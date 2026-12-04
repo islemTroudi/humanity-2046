@@ -1,3 +1,7 @@
+<script setup>
+import HomePage from '../components/HomePage.vue'
+</script>
+
 <template>
-  <h1 class="text-3xl font-bold">Accueil</h1>
+  <HomePage />
 </template>
