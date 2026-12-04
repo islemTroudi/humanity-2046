@@ -4,6 +4,7 @@ import RoomsPage from '../pages/RoomsPage.vue'
 import GalleryPage from '../pages/GalleryPage.vue'
 import TimelinePage from '../pages/TimelinePage.vue'
 import AchievementDetails from '../pages/AchievementDetails.vue'
+import AuthPage from '../pages/AuthPage.vue'
 
 export default createRouter({
   history: createWebHashHistory(),
@@ -13,6 +14,8 @@ export default createRouter({
     { path: '/galerie', component: GalleryPage },
     { path: '/chronologie', component: TimelinePage },
     { path: '/realisation/:id', component: AchievementDetails, props: true },
+    { path: '/connexion', component: AuthPage },
+    { path: '/inscription', component: AuthPage },
   ],
   scrollBehavior: () => ({ top: 0 }),
 })

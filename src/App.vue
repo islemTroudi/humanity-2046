@@ -1,8 +1,10 @@
 <script setup>
 import { ref } from 'vue'
-import { Landmark, Menu, X } from 'lucide-vue-next'
+import { Landmark, LogIn, LogOut, Menu, User, UserPlus, X } from 'lucide-vue-next'
+import { useAuth } from './composables/useAuth'
 
 const mobileOpen = ref(false)
+const { currentUser, isAuthenticated, signOut } = useAuth()
 
 const navLinks = [
   { to: '/', label: 'Accueil' },
@@ -15,7 +17,7 @@ const navLinks = [
 <template>
   <div class="min-h-screen bg-[#06122A] text-white">
     <header class="sticky top-0 z-40 border-b border-[#3F73B5]/35 bg-[#071530]/90 backdrop-blur-md">
-      <div class="flex w-full items-center justify-between px-4 py-3 sm:px-8 lg:px-12">
+      <div class="flex w-full items-center justify-between gap-4 px-4 py-3 sm:px-8 lg:px-12">
         <!-- Logo HUMANITY 2046 -->
         <RouterLink to="/" class="flex items-center gap-3">
           <span
@@ -43,6 +45,44 @@ const navLinks = [
             {{ link.label }}
           </RouterLink>
         </nav>
+
+        <!-- Auth desktop -->
+        <div class="hidden items-center gap-2 md:flex">
+          <template v-if="isAuthenticated && currentUser">
+            <RouterLink
+              to="/connexion"
+              class="inline-flex items-center gap-1.5 rounded-full border border-[#3F73B5]/60 bg-[#0A1C3D] px-3.5 py-1.5 text-xs font-semibold text-[#9BD6FF] hover:border-[#FFE15A]"
+            >
+              <User class="h-3.5 w-3.5" aria-hidden="true" />
+              {{ currentUser.name }}
+            </RouterLink>
+            <button
+              type="button"
+              class="inline-flex items-center gap-1.5 rounded-full border border-[#3F73B5]/60 px-3.5 py-1.5 text-xs font-medium text-[#B6C8F2] transition hover:border-[#FF9A6D] hover:text-[#FF9A6D]"
+              @click="signOut"
+            >
+              <LogOut class="h-3.5 w-3.5" aria-hidden="true" />
+              Déconnexion
+            </button>
+          </template>
+          <template v-else>
+            <RouterLink
+              to="/connexion"
+              exact-active-class="border-[#FFE15A] text-[#FFE15A]"
+              class="inline-flex items-center gap-1.5 rounded-full border border-[#3F73B5]/65 bg-[#0A1C3D] px-4 py-1.5 text-xs font-semibold text-white transition hover:border-[#FFE15A] hover:text-[#FFE15A]"
+            >
+              <LogIn class="h-3.5 w-3.5" aria-hidden="true" />
+              Connexion
+            </RouterLink>
+            <RouterLink
+              to="/inscription"
+              class="inline-flex items-center gap-1.5 rounded-full bg-[#FFE15A] px-4 py-1.5 text-xs font-semibold text-[#0A1C3D] transition hover:bg-[#f7d43b]"
+            >
+              <UserPlus class="h-3.5 w-3.5" aria-hidden="true" />
+              Inscription
+            </RouterLink>
+          </template>
+        </div>
 
         <!-- Bouton menu mobile -->
         <button
@@ -74,6 +114,45 @@ const navLinks = [
           >
             {{ link.label }}
           </RouterLink>
+
+          <div class="mt-2 flex flex-wrap gap-2 border-t border-[#3F73B5]/30 pt-3">
+            <template v-if="isAuthenticated && currentUser">
+              <RouterLink
+                to="/connexion"
+                class="inline-flex items-center gap-1.5 rounded-full border border-[#3F73B5]/60 px-4 py-2 text-xs font-semibold text-[#9BD6FF]"
+                @click="mobileOpen = false"
+              >
+                <User class="h-3.5 w-3.5" aria-hidden="true" />
+                {{ currentUser.name }}
+              </RouterLink>
+              <button
+                type="button"
+                class="inline-flex items-center gap-1.5 rounded-full border border-[#FF9A6D]/70 px-4 py-2 text-xs font-semibold text-[#FF9A6D]"
+                @click="signOut(); mobileOpen = false"
+              >
+                <LogOut class="h-3.5 w-3.5" aria-hidden="true" />
+                Déconnexion
+              </button>
+            </template>
+            <template v-else>
+              <RouterLink
+                to="/connexion"
+                class="inline-flex items-center gap-1.5 rounded-full border border-[#3F73B5]/65 px-4 py-2 text-xs font-semibold text-white"
+                @click="mobileOpen = false"
+              >
+                <LogIn class="h-3.5 w-3.5" aria-hidden="true" />
+                Connexion
+              </RouterLink>
+              <RouterLink
+                to="/inscription"
+                class="inline-flex items-center gap-1.5 rounded-full bg-[#FFE15A] px-4 py-2 text-xs font-semibold text-[#0A1C3D]"
+                @click="mobileOpen = false"
+              >
+                <UserPlus class="h-3.5 w-3.5" aria-hidden="true" />
+                Inscription
+              </RouterLink>
+            </template>
+          </div>
         </div>
       </nav>
     </header>
