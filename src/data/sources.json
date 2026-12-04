@@ -1,0 +1,127 @@
+{
+  "sci-001": {
+    "sources": [
+      { "title": "CERN — Le boson de Higgs", "url": "https://home.cern/science/physics/higgs-boson", "accessed": "2026-12-04" },
+      { "title": "Wikipedia — Boson de Higgs", "url": "https://fr.wikipedia.org/wiki/Boson_de_Higgs", "accessed": "2026-12-04" }
+    ]
+  },
+  "sci-002": {
+    "sources": [
+      { "title": "Nobel Prize — Prix de chimie 2020 (CRISPR-Cas9)", "url": "https://www.nobelprize.org/prizes/chemistry/2020/press-release/", "accessed": "2026-12-04" },
+      { "title": "Wikipedia — CRISPR-Cas9", "url": "https://fr.wikipedia.org/wiki/CRISPR-Cas9", "accessed": "2026-12-04" }
+    ]
+  },
+  "sci-003": {
+    "sources": [
+      { "title": "Event Horizon Telescope — Site officiel", "url": "https://eventhorizontelescope.org/", "accessed": "2026-12-04" },
+      { "title": "Wikipedia — Event Horizon Telescope", "url": "https://fr.wikipedia.org/wiki/Event_Horizon_Telescope", "accessed": "2026-12-04" }
+    ]
+  },
+  "sci-004": {
+    "sources": [
+      { "title": "DeepMind — AlphaFold", "url": "https://deepmind.google/technologies/alphafold/", "accessed": "2026-12-04" },
+      { "title": "Nature — AlphaFold 2 (2021)", "url": "https://www.nature.com/articles/s41586-021-03819-2", "accessed": "2026-12-04" }
+    ]
+  },
+  "sci-005": { "source": "fiction" },
+  "sci-006": { "source": "fiction" },
+  "med-001": {
+    "sources": [
+      { "title": "CDC — Vaccin HPV", "url": "https://www.cdc.gov/vaccines/vpd/hpv/index.html", "accessed": "2026-12-04" },
+      { "title": "Wikipedia — Gardasil", "url": "https://fr.wikipedia.org/wiki/Gardasil", "accessed": "2026-12-04" }
+    ]
+  },
+  "med-002": {
+    "sources": [
+      { "title": "FDA — Première thérapie génique approuvée (Kymriah)", "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-first-gene-therapy-treat-patients-acute-lymphoblastic-leukemia", "accessed": "2026-12-04" },
+      { "title": "Wikipedia — Thérapie par cellules CAR-T", "url": "https://fr.wikipedia.org/wiki/CAR-T", "accessed": "2026-12-04" }
+    ]
+  },
+  "med-003": {
+    "sources": [
+      { "title": "OMS — Vaccins contre la COVID-19", "url": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019/covid-19-vaccines", "accessed": "2026-12-04" },
+      { "title": "Wikipedia — Vaccin à ARN messager", "url": "https://fr.wikipedia.org/wiki/Vaccin_%C3%A0_ARn_messager", "accessed": "2026-12-04" }
+    ]
+  },
+  "med-004": {
+    "sources": [
+      { "title": "GOV.UK — Premier médicament CRISPR approuvé (Casgevy)", "url": "https://www.gov.uk/government/news/world-first-medicine-to-treat-sickle-cell-and-beta-thalassaemia-approved", "accessed": "2026-12-04" },
+      { "title": "Wikipedia — Casgevy", "url": "https://fr.wikipedia.org/wiki/Casgevy", "accessed": "2026-12-04" }
+    ]
+  },
+  "med-005": { "source": "fiction" },
+  "med-006": { "source": "fiction" },
+  "env-001": {
+    "sources": [
+      { "title": "UNFCCC — L'accord de Paris", "url": "https://unfccc.int/process-and-meetings/the-paris-agreement", "accessed": "2026-12-04" },
+      { "title": "Wikipedia — Accord de Paris", "url": "https://fr.wikipedia.org/wiki/Accord_de_Paris_(2015)", "accessed": "2026-12-04" }
+    ]
+  },
+  "env-002": {
+    "sources": [
+      { "title": "GIEC — Sixième rapport d'évaluation (AR6)", "url": "https://www.ipcc.ch/report/ar6/syr/", "accessed": "2026-12-04" },
+      { "title": "GIEC — Communiqué de presse AR6 (août 2021)", "url": "https://www.ipcc.ch/2021/08/09/ar6-wg1-20210809-pr/", "accessed": "2026-12-04" }
+    ]
+  },
+  "env-003": {
+    "sources": [
+      { "title": "Copernicus Climate Change Service — 2024, l'année la plus chaude", "url": "https://climate.copernicus.eu/copernicus-2024-s-hottest-year-record", "accessed": "2026-12-04" },
+      { "title": "Copernicus — État du climat européen 2024", "url": "https://climate.copernicus.eu/esotc/2024", "accessed": "2026-12-04" }
+    ]
+  },
+  "env-004": { "source": "fiction" },
+  "env-005": { "source": "fiction" },
+  "env-006": { "source": "fiction" },
+  "esp-001": {
+    "sources": [
+      { "title": "NASA — Mission Mars Science Laboratory (Curiosity)", "url": "https://mars.nasa.gov/msl/", "accessed": "2026-12-04" },
+      { "title": "Wikipedia — Curiosity (rover)", "url": "https://fr.wikipedia.org/wiki/Curiosity_(rover)", "accessed": "2026-12-04" }
+    ]
+  },
+  "esp-002": {
+    "sources": [
+      { "title": "NASA/JHU APL — Mission New Horizons", "url": "https://pluto.jhuapl.edu/", "accessed": "2026-12-04" },
+      { "title": "Wikipedia — New Horizons", "url": "https://fr.wikipedia.org/wiki/New_Horizons", "accessed": "2026-12-04" }
+    ]
+  },
+  "esp-003": {
+    "sources": [
+      { "title": "Wikipedia — Chang'e 4", "url": "https://fr.wikipedia.org/wiki/Chang%27e_4", "accessed": "2026-12-04" },
+      { "title": "Wikipedia — Yutu-2", "url": "https://fr.wikipedia.org/wiki/Yutu-2", "accessed": "2026-12-04" }
+    ]
+  },
+  "esp-004": {
+    "sources": [
+      { "title": "James Webb Space Telescope — Site officiel", "url": "https://webbtelescope.org/", "accessed": "2026-12-04" },
+      { "title": "Wikipedia — Télescope spatial James Webb", "url": "https://fr.wikipedia.org/wiki/T%C3%A9lescope_spatial_James_Webb", "accessed": "2026-12-04" }
+    ]
+  },
+  "esp-005": { "source": "fiction" },
+  "esp-006": { "source": "fiction" },
+  "soc-001": {
+    "sources": [
+      { "title": "Wikipedia — Facebook", "url": "https://fr.wikipedia.org/wiki/Facebook", "accessed": "2026-12-04" },
+      { "title": "Facebook — À propos", "url": "https://about.fb.com/", "accessed": "2026-12-04" }
+    ]
+  },
+  "soc-002": {
+    "sources": [
+      { "title": "RGPD.eu — Qu'est-ce que le RGPD ?", "url": "https://gdpr.eu/what-is-gdpr/", "accessed": "2026-12-04" },
+      { "title": "EUR-Lex — Règlement (UE) 2016/679", "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj", "accessed": "2026-12-04" }
+    ]
+  },
+  "soc-003": {
+    "sources": [
+      { "title": "OMS — COVID-19", "url": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019", "accessed": "2026-12-04" },
+      { "title": "Wikipedia — Pandémie de COVID-19", "url": "https://fr.wikipedia.org/wiki/Pand%C3%A9mie_de_COVID-19", "accessed": "2026-12-04" }
+    ]
+  },
+  "soc-004": {
+    "sources": [
+      { "title": "AI Act Service — Règlement sur l'IA de l'UE", "url": "https://artificialintelligenceact.eu/", "accessed": "2026-12-04" },
+      { "title": "EUR-Lex — Règlement (UE) 2024/1689", "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", "accessed": "2026-12-04" }
+    ]
+  },
+  "soc-005": { "source": "fiction" },
+  "soc-006": { "source": "fiction" }
+}

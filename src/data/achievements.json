@@ -1,32 +1,302 @@
 [
   {
-    "id": 1,
-    "title": "Découverte du boson de Higgs",
+    "id": "sci-001",
+    "title": "Observation du boson de Higgs au CERN",
     "year": 2012,
-    "category": "sciences",
-    "description": "Le CERN annonce l'observation d'une particule compatible avec le boson de Higgs.",
-    "impact": "Confirme un élément central du modèle standard de la physique.",
-    "image": "images/higgs.jpg",
+    "category": "sciences-technologies",
+    "description": "Le 4 juillet 2012, les collaborations ATLAS et CMS du CERN annoncent l'observation d'une nouvelle particule compatible avec le boson de Higgs, postulé en 1964. Ce boson explique pourquoi les particules élémentaires ont une masse. Il a fallu des décennies de recherches théoriques et un accélérateur de 27 kilomètres de circonférence pour le détecter.",
+    "impact": "Confirme le modèle standard de la physique des particules et valide l'une des plus grandes prédictions de la science moderne.",
+    "image": "/images/sci-001.webp",
     "type": "historique"
   },
   {
-    "id": 2,
-    "title": "Atterrissage du rover Perseverance",
-    "year": 2021,
-    "category": "espace",
-    "description": "La NASA pose le rover Perseverance sur Mars.",
-    "impact": "Recherche de traces de vie ancienne et collecte d'échantillons.",
-    "image": "images/perseverance.jpg",
+    "id": "sci-002",
+    "title": "L'outil d'édition génétique CRISPR-Cas9",
+    "year": 2015,
+    "category": "sciences-technologies",
+    "description": "Jennifer Doudna et Emmanuelle Charpentier publient une méthode simple et peu coûteuse pour couper l'ADN avec précision, adaptée de CRISPR-Cas9, un mécanisme naturel des bactéries. Cette « ciseau moléculaire » rend l'édition du génome accessible à des milliers de laboratoires dans le monde.",
+    "impact": "Révolutionne la biologie et ouvre la voie aux thérapies génétiques contre les maladies héréditaires.",
+    "image": "/images/sci-002.webp",
     "type": "historique"
   },
   {
-    "id": 3,
-    "title": "Premier village permanent sur la Lune",
+    "id": "sci-003",
+    "title": "Première image d'un trou noir",
+    "year": 2019,
+    "category": "sciences-technologies",
+    "description": "L'Event Horizon Telescope, un réseau de radiotélescopes répartis sur la planète, publie la première image directe d'un trou noir, celui au centre de la galaxie M87. L'image montre un anneau lumineux entourant une zone sombre, à 55 millions d'années-lumière de la Terre.",
+    "impact": "Fournit une preuve visuelle directe des prédictions de la relativité générale dans les conditions les plus extrêmes de l'univers.",
+    "image": "/images/sci-003.webp",
+    "type": "historique"
+  },
+  {
+    "id": "sci-004",
+    "title": "AlphaFold résout le repliement des protéines",
+    "year": 2020,
+    "category": "sciences-technologies",
+    "description": "DeepMind publie AlphaFold 2, un système d'intelligence artificielle qui prédit la structure tridimensionnelle des protéines à partir de leur séquence d'acides aminés. Le problème du repliement des protéines résistait aux scientifiques depuis cinquante ans. La base de données associée rend les structures de millions de protéines librement accessibles.",
+    "impact": "Accélère considérablement la recherche en biologie et en médecine, de la conception de médicaments à la compréhension des maladies.",
+    "image": "/images/sci-004.webp",
+    "type": "historique"
+  },
+  {
+    "id": "sci-005",
+    "title": "Un réacteur à fusion nucléaire pilote",
+    "year": 2033,
+    "category": "sciences-technologies",
+    "description": "Scénario imaginaire : un consortium international met en service le premier réacteur à fusion capable de produire durablement plus d'énergie qu'il n'en consomme. La chaleur des réactions de fusion est convertie en électricité et alimenter plusieurs villes pendant des années.",
+    "impact": "Scénario imaginaire : ouvrirait la voie à une énergie quasi illimitée et sans déchets radioactifs de longue durée.",
+    "image": "/images/sci-005.webp",
+    "type": "projection"
+  },
+  {
+    "id": "sci-006",
+    "title": "Un ordinateur quantique à correction d'erreurs",
     "year": 2041,
-    "category": "espace",
-    "description": "Scénario imaginaire : des équipes vivent en continu sur la Lune.",
-    "impact": "Prépare les futures missions habitées lointaines.",
-    "image": "images/lune.jpg",
+    "category": "sciences-technologies",
+    "description": "Scénario imaginaire : des laboratoires annoncent un ordinateur quantique capable de corriger ses propres erreurs et de résoudre des problèmes de simulation chimique impossibles pour les ordinateurs classiques. Des chercheurs l'utilisent pour concevoir de nouveaux matériaux et médicaments.",
+    "impact": "Scénario imaginaire : pourrait transformer la recherche scientifique et certaines industries entières.",
+    "image": "/images/sci-006.webp",
+    "type": "projection"
+  },
+  {
+    "id": "med-001",
+    "title": "Le premier vaccin contre le papillomavirus humain",
+    "year": 2006,
+    "category": "medecine-sante",
+    "description": "Le vaccin Gardasil devient le premier vaccin contre le papillomavirus humain (VPH) approuvé, d'abord par la FDA américaine puis dans l'Union européenne. Il protège contre les souches du virus responsables de la grande majorité des cancers du col de l'utérus.",
+    "impact": "Permet de prévenir un cancer, une première mondiale qui a depuis fait chuter les infections par le VPH dans les pays vaccinés.",
+    "image": "/images/med-001.webp",
+    "type": "historique"
+  },
+  {
+    "id": "med-002",
+    "title": "La première thérapie par cellules CAR-T",
+    "year": 2017,
+    "category": "medecine-sante",
+    "description": "La FDA approuve Kymriah, première thérapie par cellules CAR-T : les lymphocytes T d'un patient sont prélevés, modifiés en laboratoire pour reconnaître les cellules cancéreuses, puis réinjectés. Elle traite la leucémie lymphoblastique aiguë pédiatrique en échec thérapeutique.",
+    "impact": "Ouvre l'ère de l'immunothérapie cellulaire, où le système immunitaire du patient est armé contre son propre cancer.",
+    "image": "/images/med-002.webp",
+    "type": "historique"
+  },
+  {
+    "id": "med-003",
+    "title": "Les vaccins à ARN messager contre la COVID-19",
+    "year": 2020,
+    "category": "medecine-sante",
+    "description": "Moins d'un an après le début de la pandémie, les premiers vaccins à ARN messager contre la COVID-19, développés par Pfizer-BioNTech puis Moderna, reçoivent leurs autorisations d'urgence à la fin de 2020. Cette technologie, expérimentale depuis des années, montre son efficacité à grande échelle.",
+    "impact": "Des milliards de doses administrées ont évité des millions de morts et validé une nouvelle plateforme vaccinale rapide et adaptable.",
+    "image": "/images/med-003.webp",
+    "type": "historique"
+  },
+  {
+    "id": "med-004",
+    "title": "La première thérapie CRISPR approuvée",
+    "year": 2023,
+    "category": "medecine-sante",
+    "description": "Le Royaume-Uni approuve Casgevy, le premier médicament issu de l'édition génétique CRISPR-Cas9. Il traite la drépanocytose et la bêta-thalassémie en réactivant la production d'hémoglobine fœtale dans les cellules souches du patient.",
+    "impact": "Première thérapie génique par édition d'ADN commercialisée, elle ouvre l'ère des traitements des maladies génétiques à la source.",
+    "image": "/images/med-004.webp",
+    "type": "historique"
+  },
+  {
+    "id": "med-005",
+    "title": "Les thérapies géniques contre les maladies rares",
+    "year": 2031,
+    "category": "medecine-sante",
+    "description": "Scénario imaginaire : les thérapies géniques deviennent un traitement de routine pour de nombreuses maladies rares et héréditaires. Un simple protocole hospitalier corrige la mutation responsable avant l'apparition des symptômes, notamment grâce au dépistage néonatal systématique.",
+    "impact": "Scénario imaginaire : plusieurs maladies autrefois incurables deviendraient traitables ou prévenues dès la naissance.",
+    "image": "/images/med-005.webp",
+    "type": "projection"
+  },
+  {
+    "id": "med-006",
+    "title": "Des organes humains imprimés en 3D",
+    "year": 2039,
+    "category": "medecine-sante",
+    "description": "Scénario imaginaire : des équipes de bio-ingénierie parviennent à imprimer en trois dimensions des organes humains fonctionnels, comme des reins ou des segments de foie, à partir des cellules du patient. Les premières greffes de tissus imprimés se déroulent dans des centres hospitaliers pionniers.",
+    "impact": "Scénario imaginaire : pourrait mettre fin aux files d'attente de greffes et supprimer le risque de rejet.",
+    "image": "/images/med-006.webp",
+    "type": "projection"
+  },
+  {
+    "id": "env-001",
+    "title": "L'accord de Paris sur le climat",
+    "year": 2015,
+    "category": "environnement",
+    "description": "Après deux semaines de négociations à la COP21, 196 pays adoptent l'accord de Paris le 12 décembre 2015. Il vise à limiter le réchauffement bien en dessous de 2 °C par rapport à l'ère préindustrielle et à poursuivre les efforts pour le limiter à 1,5 °C. Chaque pays s'engage à réduire ses émissions et à revoir régulièrement ses objectifs.",
+    "impact": "Premier accord climatique mondial universel, il structure l'action climatique de la communauté internationale depuis 2015.",
+    "image": "/images/env-001.webp",
+    "type": "historique"
+  },
+  {
+    "id": "env-002",
+    "title": "Le rapport du GIEC alerte sur le réchauffement",
+    "year": 2021,
+    "category": "environnement",
+    "description": "Le Groupe d'experts intergouvernemental sur l'évolution du climat publie son sixième rapport d'évaluation. Il conclut que le réchauffement atteint environ 1,1 °C depuis l'ère préindustrielle et que, sans réductions immédiates et profondes des émissions, le seuil de 1,5 °C pourrait être franchi dès les années 2030. Le secrétaire général de l'ONU parle de « code rouge pour l'humanité ».",
+    "impact": "Consolide le consensus scientifique mondial sur l'urgence climatique et sert de référence pour les politiques publiques.",
+    "image": "/images/env-002.webp",
+    "type": "historique"
+  },
+  {
+    "id": "env-003",
+    "title": "Premier dépassement annuel de 1,5 °C",
+    "year": 2024,
+    "category": "environnement",
+    "description": "Selon le service Copernicus de l'Union européenne, l'année 2024 devient la première année civile dont la température moyenne mondiale dépasse de plus de 1,5 °C le niveau préindustriel, à environ 1,6 °C. Ce dépassement annuel ne signifie pas que le seuil de l'accord de Paris est franchi de façon permanente, mais il illustre l'accélération du réchauffement.",
+    "impact": "Marqueur symbolique du franchissement d'un seuil critique, il renforce l'urgence d'atteindre la neutralité carbone.",
+    "image": "/images/env-003.webp",
+    "type": "historique"
+  },
+  {
+    "id": "env-004",
+    "title": "La capture du carbone à l'échelle industrielle",
+    "year": 2030,
+    "category": "environnement",
+    "description": "Scénario imaginaire : les installations de capture et de stockage géologique du CO₂ se multiplient à l'échelle industrielle. Des centrales, des cimenteries et des usines retirent le carbone de l'atmosphère et l'injectent dans des formations rocheuses profondes.",
+    "impact": "Scénario imaginaire : les émissions négatives deviendraient un outil concret pour compenser les secteurs difficiles à décarboner.",
+    "image": "/images/env-004.webp",
+    "type": "projection"
+  },
+  {
+    "id": "env-005",
+    "title": "L'objectif 30x30 de protection de la nature",
+    "year": 2038,
+    "category": "environnement",
+    "description": "Scénario imaginaire : les engagements pris lors de la COP15 de Kunming-Montréal commencent à porter leurs fruits. Trente pour cent des terres et des océans de la planète sont protégés ou restaurés, avec des corridors écologiques reliant les zones préservées.",
+    "impact": "Scénario imaginaire : freinerait l'effondrement de la biodiversité et renforcerait la résilience des écosystèmes face au changement climatique.",
+    "image": "/images/env-005.webp",
+    "type": "projection"
+  },
+  {
+    "id": "env-006",
+    "title": "Une économie circulaire à l'échelle mondiale",
+    "year": 2046,
+    "category": "environnement",
+    "description": "Scénario imaginaire : l'économie mondiale est devenue majoritairement circulaire. Les matériaux sont réparés, réutilisés ou recyclés en continu, les emballages à usage unique ont disparu et la production de déchets a chuté de plus de 80 % par rapport à 2025.",
+    "impact": "Scénario imaginaire : réduirait fortement la pression sur les ressources naturelles et les écosystèmes.",
+    "image": "/images/env-006.webp",
+    "type": "projection"
+  },
+  {
+    "id": "esp-001",
+    "title": "Le rover Curiosity se pose sur Mars",
+    "year": 2012,
+    "category": "exploration-spatiale",
+    "description": "Après neuf mois de voyage, le rover Curiosity de la NASA atterrit le 6 août 2012 dans le cratère Gale, posé par une grue céleste inédite. Il analyse depuis le sol martien le climat ancien et la géologie de la planète, à la recherche d'environnements favorables à la vie passée.",
+    "impact": "Lance une décennie d'exploration martienne sans précédent et prépare le retour d'échantillons vers la Terre.",
+    "image": "/images/esp-001.webp",
+    "type": "historique"
+  },
+  {
+    "id": "esp-002",
+    "title": "New Horizons survole Pluton",
+    "year": 2015,
+    "category": "exploration-spatiale",
+    "description": "Après neuf ans de voyage et 5,9 milliards de kilomètres, la sonde New Horizons de la NASA survole Pluton les 14 et 15 juillet 2015. Elle transmet les premières images détaillées de la planète naine, révélant des plaines de glace d'azote et des montagnes d'eau gelée.",
+    "impact": "Complète la reconnaissance visuelle de toutes les planètes du système solaire et ouvre l'exploration de la ceinture de Kuiper.",
+    "image": "/images/esp-002.webp",
+    "type": "historique"
+  },
+  {
+    "id": "esp-003",
+    "title": "Le premier atterrissage sur la face cachée de la Lune",
+    "year": 2019,
+    "category": "exploration-spatiale",
+    "description": "La sonde chinoise Chang'e-4 se pose le 3 janvier 2019 sur la face cachée de la Lune, dans le cratère Von Kármán, avec le rover Yutu-2. Jamais visitée par un engin au sol, cette face n'est pas visible depuis la Terre, ce qui impose des communications via un satellite relais.",
+    "impact": "Première exploration du sol de cette région lunaire et jalon pour les futures bases lunaires.",
+    "image": "/images/esp-003.webp",
+    "type": "historique"
+  },
+  {
+    "id": "esp-004",
+    "title": "Le télescope James Webb révèle l'univers primitif",
+    "year": 2022,
+    "category": "exploration-spatiale",
+    "description": "Lancé en décembre 2021, le télescope spatial James Webb publie en juillet 2022 ses premières images scientifiques spectaculaires. Ses instruments infrarouges observent les galaxies les plus anciennes jamais vues et analysent l'atmosphère d'exoplanètes lointaines.",
+    "impact": "Révolutionne l'astronomie en sondant les premières lumières de l'univers et les mondes autour d'autres étoiles.",
+    "image": "/images/esp-004.webp",
+    "type": "historique"
+  },
+  {
+    "id": "esp-005",
+    "title": "Le retour d'astronautes sur la Lune",
+    "year": 2036,
+    "category": "exploration-spatiale",
+    "description": "Scénario imaginaire : dans la continuité des programmes lunaires internationaux, une mission habitée se pose au pôle Sud de la Lune avec un équipage international. Les astronautes y séjournent plusieurs semaines pour tester les technologies d'habitat et de ressources locales.",
+    "impact": "Scénario imaginaire : constituerait une étape durable vers une présence humaine permanente sur la Lune.",
+    "image": "/images/esp-005.webp",
+    "type": "projection"
+  },
+  {
+    "id": "esp-006",
+    "title": "La première mission habitée vers Mars",
+    "year": 2044,
+    "category": "exploration-spatiale",
+    "description": "Scénario imaginaire : un vaisseau habité quitte l'orbite terrestre pour un voyage de plusieurs mois vers la planète rouge. L'équipage atterrit dans un site présélectionné et commence une exploration de surface rendue possible par les missions robotiques précédentes.",
+    "impact": "Scénario imaginaire : représenterait l'aboutissement du rêve de l'humanité d'envoyer des humains sur une autre planète.",
+    "image": "/images/esp-006.webp",
+    "type": "projection"
+  },
+  {
+    "id": "soc-001",
+    "title": "Facebook dépasse le milliard d'utilisateurs",
+    "year": 2009,
+    "category": "societe-culture-education",
+    "description": "En juin 2009, Facebook annonce avoir dépassé le milliard d'utilisateurs actifs, devenant ainsi le premier réseau social à atteindre cette taille. L'événement marque l'entrée définitive des relations sociales dans l'ère numérique de masse.",
+    "impact": "Lance l'ère des plateformes sociales mondiales qui redéfinissent la communication, la culture et l'économie.",
+    "image": "/images/soc-001.webp",
+    "type": "historique"
+  },
+  {
+    "id": "soc-002",
+    "title": "Le RGPD renforce la protection des données",
+    "year": 2018,
+    "category": "societe-culture-education",
+    "description": "Le règlement général sur la protection des données (RGPD) devient applicable le 25 mai 2018 dans toute l'Union européenne. Il impose aux entreprises une gestion transparente des données personnelles et donne aux citoyens de nouveaux droits, comme le droit à l'effacement et à la portabilité.",
+    "impact": "Devenu une référence mondiale, il incite les legislations de nombreux pays à renforcer la protection de la vie privée.",
+    "image": "/images/soc-002.webp",
+    "type": "historique"
+  },
+  {
+    "id": "soc-003",
+    "title": "La pandémie de COVID-19 transforme la société",
+    "year": 2020,
+    "category": "societe-culture-education",
+    "description": "La propagation mondiale du SARS-CoV-2 déclenche les premiers confinements de l'histoire récente, touchant des milliards de personnes simultanément. Le télétravail, l'enseignement à distance et les échanges virtuels deviennent la norme, accélérant la numérisation de la vie quotidienne.",
+    "impact": "Un choc mondial qui a accéléré de plusieurs années la transformation numérique du travail, de l'éducation et des soins.",
+    "image": "/images/soc-003.webp",
+    "type": "historique"
+  },
+  {
+    "id": "soc-004",
+    "title": "L'UE adopte le premier cadre mondial sur l'IA",
+    "year": 2024,
+    "category": "societe-culture-education",
+    "description": "Le Parlement et le Conseil de l'Union européenne adoptent le règlement sur l'intelligence artificielle (AI Act), qui entre en vigueur en août 2024. Ce texte classe les usages de l'IA selon leur niveau de risque et interdit les pratiques les plus dangers, comme la reconnaissance biométrique de masse.",
+    "impact": "Première réglementation complète au monde sur l'IA, elle sert de modèle pour encadrer une technologie en pleine expansion.",
+    "image": "/images/soc-004.webp",
+    "type": "historique"
+  },
+  {
+    "id": "soc-005",
+    "title": "Un tuteur IA personnalisé dans chaque école",
+    "year": 2036,
+    "category": "societe-culture-education",
+    "description": "Scénario imaginaire : les systèmes éducatifs de nombreux pays intègrent des tuteurs intelligents capables d'adapter en temps réel le rythme et la méthode d'apprentissage à chaque élève. L'enseignant supervise et accompagne, tandis que l'outil suit les progrès individuels.",
+    "impact": "Scénario imaginaire : pourrait offrir à chaque enfant un enseignement réellement personnalisé à l'échelle de la planète.",
+    "image": "/images/soc-005.webp",
+    "type": "projection"
+  },
+  {
+    "id": "soc-006",
+    "title": "Le patrimoine mondial accessible en musées virtuels",
+    "year": 2042,
+    "category": "societe-culture-education",
+    "description": "Scénario imaginaire : des musées virtuels immersifs-numérisent les collections majeures de la planète et les rendent accessibles gratuitement, où que l'on se trouve. Des reproductions tridimensionnelles haute fidélité permettent de « voyager » dans les sites du patrimoine mondial sans se déplacer.",
+    "impact": "Scénario imaginaire : démocratiserait l'accès à la culture et au patrimoine pour tous les habitants de la Terre.",
+    "image": "/images/soc-006.webp",
     "type": "projection"
   }
 ]
