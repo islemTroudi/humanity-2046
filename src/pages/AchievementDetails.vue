@@ -69,7 +69,7 @@ watch(currentId, () => {
 
 <template>
   <div class="museum-shell museum-atmosphere -m-4 min-h-[calc(100vh-3.5rem)] w-[calc(100%+2rem)] overflow-x-hidden text-white">
-    <div class="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-8">
+    <div class="w-full space-y-6 px-4 py-6 sm:px-8 lg:px-12">
       <!-- Barre d'actions -->
       <div class="flex flex-wrap items-center justify-between gap-3">
         <RouterLink

@@ -329,7 +329,7 @@ onBeforeUnmount(() => {
 <template>
   <!-- Plein écran sans cadre extérieur (-m-4 annule le padding p-4 de App.vue) -->
   <div class="museum-shell museum-atmosphere -m-4 min-h-[calc(100vh-3.5rem)] w-[calc(100%+2rem)] overflow-x-hidden text-white">
-    <div class="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-8 lg:px-12">
+    <div class="w-full space-y-8 px-4 py-6 sm:px-8 lg:px-12">
       <!-- En-tête pleine largeur inspiré de « Bienvenue en 2046 » -->
       <header class="relative overflow-hidden py-4 sm:py-6">
         <!-- Anneau lumineux signature (#FFE15A) inspiré de la statue de l'accueil -->
@@ -354,7 +354,7 @@ onBeforeUnmount(() => {
               <span class="block text-[#FFE15A] sm:inline">2006 – 2046</span>
             </h1>
 
-            <p class="max-w-2xl text-base leading-relaxed text-[#B6C8F2]">
+            <p class="text-base leading-relaxed text-[#B6C8F2] lg:max-w-4xl">
               Explorez les grandes réussites de l'Humanité de 2006 à 2046 à travers quarante ans
               d'histoire scientifique, culturelle et de projections prospectives.
             </p>
