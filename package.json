@@ -1,10 +1,11 @@
 {
-  "name": "humanity-2046",
+  "name": "copilote-ia-responsable",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "server": "node server/index.js",
     "build": "vite build",
     "preview": "vite preview"
   },
